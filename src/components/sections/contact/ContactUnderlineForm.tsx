@@ -1,153 +1,215 @@
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
+import { MotionMedia } from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea"; placeholder?: string; required?: boolean };
+type Field = {
+  name: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+};
+
+type Button = { text: string };
 
 type ContactUnderlineFormProps = {
   title?: string;
+  formTitle?: string;
   fields?: Field[];
   servicesLabel?: string;
   services?: string[];
-  button?: { text: string };
+  button?: Button;
+  submitText?: string;
   successText?: string;
   sendingText?: string;
   errorText?: string;
+  imageSrc?: string;
+  imageAlt?: string;
   ariaLabel?: string;
   className?: string;
 };
 
+const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 1, delay });
+
+const ImagePanel = ({ src, alt, reduce }: { src: string; alt: string; reduce: boolean | null }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const ready = useImageReady(ref, inView);
+  const go = inView && ready;
+  return (
+    <motion.div
+      ref={ref}
+      initial={reduce ? false : { opacity: 0, y: 72 }}
+      animate={go ? { opacity: 1, y: 0 } : undefined}
+      transition={spring(0.2)}
+      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[var(--radius-card)] lg:aspect-auto"
+    >
+      <MotionMedia
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        initial={reduce ? false : { scale: 1.18 }}
+        animate={go ? { scale: 1 } : undefined}
+        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        className="absolute inset-0 size-full object-cover"
+      />
+    </motion.div>
+  );
+};
+
 const ContactUnderlineForm = ({
-  title = "Tell us what you're building.",
+  title = "Contact PMCG Administration",
+  formTitle = "Send an Inquiry",
   fields = [
-    { name: "name", label: "Your name", placeholder: "Your full name", required: true },
-    { name: "email", label: "Your email", type: "email", placeholder: "you@company.com", required: true },
-    { name: "company", label: "Company or website", placeholder: "Optional" },
-    { name: "message", label: "Project details", type: "textarea", placeholder: "What are you building, and what should change?", required: true },
+    { name: "fullName", label: "Full name", type: "text", placeholder: "Your full name", required: true },
+    { name: "email", label: "Email address", type: "email", placeholder: "info@casualtygroup.co.za", required: true },
+    { name: "phone", label: "Phone number", type: "tel", placeholder: "+27 11 365 1555", required: false },
+    { name: "organization", label: "Hospital or Company Name", type: "text", placeholder: "Organization name", required: false },
+    { name: "message", label: "Inquiry details", type: "textarea", placeholder: "How can Prime Medical Casualty Group assist you?", required: true },
   ],
-  servicesLabel = "Service",
-  services = ["Brand identity", "Website", "Product design", "Motion", "Other"],
-  button = { text: "Send message" },
-  successText = "Sent, thank you",
-  sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  servicesLabel = "Inquiry Type",
+  services = [
+    "Hospital Executive / ED Management",
+    "Employer IOD / COIDA Coordination",
+    "Doctor Career & Placement",
+    "CPD Educational Lectures",
+    "General Patient Inquiry",
+  ],
+  button = { text: "Send Inquiry to PMCG" },
+  submitText,
+  successText = "Thank you. Your inquiry has been submitted to PMCG administration.",
+  sendingText = "Submitting inquiry...",
+  errorText = "Error sending. Please try again or email info@casualtygroup.co.za.",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256520-71llf7tf.jpg",
+  imageAlt = "PMCG Administration Team",
   ariaLabel,
   className,
 }: ContactUnderlineFormProps) => {
-  const reduce = !!useReducedMotion();
-  const live = !reduce;
-  const { ease, base, slow } = useKitMotion();
-  const [active, setActive] = useState(0);
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  usePreloadImages(sectionRef);
+  const [selectedService, setSelectedService] = useState<string>(services[0] || "");
   const form = useSiteForm();
-  const words = title.trim().split(/\s+/);
-  const rise = (i: number) => ({ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: slow * 0.7, ease, delay: 0.1 + i * 0.06 } } });
-  const wipe = (i: number) => ({ hidden: { clipPath: "inset(0 100% 0 0)" }, shown: { clipPath: "inset(0 0% 0 0)", transition: { duration: slow, ease, delay: 0.15 + i * 0.06 } } });
+
+  const mainSubmitText = submitText || button.text;
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
-        <motion.h2
-          aria-label={title}
-          initial={live ? "hidden" : false}
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.5 }}
-          className="flex max-w-[12em] flex-wrap gap-x-[0.25em] text-[length:var(--text-h1)]"
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-2", !imageSrc && "lg:gap-x-[clamp(2rem,6vw,6rem)]")}>
+        <div className={cn("@container min-w-0", imageSrc && "lg:col-span-2")}>
+          <MakroTitle
+            text={title}
+            className={cn(
+              "text-[length:min(var(--text-h1)*1.15,11cqw)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]",
+              imageSrc ? "max-w-[20ch]" : "max-w-[12ch]",
+            )}
+          />
+        </div>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 72 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={spring(0.1)}
+          className="flex min-w-0 flex-col rounded-[var(--radius-card)] bg-deep p-2 text-deep-foreground"
         >
-          {words.map((word, i) => (
-            <div key={`${word}-${i}`} aria-hidden="true" className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-              <motion.div variants={{ hidden: { y: "110%" }, shown: { y: "0%", transition: { duration: slow, ease, delay: i * 0.04 } } }} className="whitespace-nowrap">
-                {word}
-              </motion.div>
-            </div>
-          ))}
-        </motion.h2>
-
-        <div className="grid gap-[clamp(1.5rem,3vw,3rem)] lg:grid-cols-12 lg:gap-[var(--gap)]">
-
-          <motion.form
-            onSubmit={form.onSubmit}
-            initial={live ? "hidden" : false}
-            whileInView="shown"
-            viewport={{ once: true }}
-            className="flex flex-col gap-[clamp(1.5rem,2.4vw,2rem)] lg:col-span-8"
-          >
+          {formTitle && (
+            <h3 className="px-[clamp(1rem,3vw,2.25rem)] pb-[clamp(1.25rem,2.4vw,2rem)] pt-[clamp(1.25rem,2.6vw,2.25rem)] text-balance text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.03em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
+              {formTitle}
+            </h3>
+          )}
+          <form onSubmit={form.onSubmit} className="flex flex-1 flex-col gap-[clamp(1.5rem,2.6vw,2.25rem)] rounded-[calc(var(--radius-card)-0.5rem)] bg-card px-[clamp(1rem,3vw,2.25rem)] py-[clamp(1.5rem,3vw,2.5rem)] text-card-foreground">
             {form.honeypot}
-            {fields.map((field, i) => (
-              <motion.label key={field.name} variants={rise(i)} className="group flex flex-col gap-[0.75rem]">
-                <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.2] tracking-[var(--label-tracking)]">
-                  {field.required ? `${field.label} *` : field.label}
-                </p>
-                {field.type === "textarea" ? (
-                  <textarea
-                    name={field.name}
-                    placeholder={field.placeholder}
-                    required={field.required}
-                    rows={3}
-                    className="w-full resize-none bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
-                  />
-                ) : (
-                  <input
-                    name={field.name}
-                    type={field.type ?? "text"}
-                    placeholder={field.placeholder}
-                    required={field.required}
-                    className="w-full bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
-                  />
-                )}
-                <motion.div variants={wipe(i)} aria-hidden="true" className="-mt-[0.75rem] h-px w-full bg-input transition-colors duration-300 group-focus-within:bg-foreground" />
-              </motion.label>
-            ))}
 
             {services.length > 0 && (
-              <motion.fieldset
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="flex flex-col gap-[1rem]"
-              >
-                <legend className="mb-[1rem] text-[length:var(--text-body-lg)] leading-[1.2] tracking-[-0.03em]">{servicesLabel}</legend>
-                <div className="flex flex-wrap gap-[0.5rem]">
-                  {services.map((service, i) => (
+              <div className="flex flex-col gap-2">
+                <p className="text-[length:var(--text-small)] font-semibold uppercase tracking-wider text-muted-foreground">
+                  {servicesLabel}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {services.map((svc) => (
                     <button
-                      key={`${service}-${i}`}
+                      key={svc}
                       type="button"
-                      aria-pressed={active === i}
-                      onClick={() => setActive(i)}
+                      onClick={() => setSelectedService(svc)}
                       className={cn(
-                        "min-h-[2.75rem] whitespace-nowrap border px-[0.875rem] font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-colors",
-                        active === i ? "border-accent text-foreground" : "border-input text-muted-foreground hover:border-foreground hover:text-foreground",
+                        "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
+                        selectedService === svc ? "bg-accent text-accent-foreground" : "bg-background text-foreground hover:bg-muted"
                       )}
-                      style={{ transitionDuration: `${base * 0.5}s` }}
                     >
-                      {service}
+                      {svc}
                     </button>
                   ))}
                 </div>
-                <input type="hidden" name="service" value={services[active] ?? ""} />
-              </motion.fieldset>
+                <input type="hidden" name="inquiryType" value={selectedService} />
+              </div>
             )}
 
-            {button && (
-              <motion.div
-                initial={live ? { opacity: 0, y: 24 } : false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: slow * 0.5, ease }}
-                className="pt-[0.5rem]"
-              >
-                <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full lg:w-auto lg:min-w-[15rem]">
-                  <p className="btn-label">{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : button.text}</p>
-                </button>
-              </motion.div>
+            <div className="grid grid-cols-1 gap-[clamp(1.5rem,2.6vw,2.25rem)] sm:grid-cols-2">
+              {fields.slice(0, 4).map((f) => (
+                <div key={f.name} className="flex min-w-0 flex-col gap-2">
+                  <label htmlFor={`${uid}-${f.name}`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+                    {f.label}
+                  </label>
+                  <input
+                    id={`${uid}-${f.name}`}
+                    name={f.name}
+                    type={f.type || "text"}
+                    required={f.required}
+                    placeholder={f.placeholder}
+                    disabled={form.sent}
+                    className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {fields.find((f) => f.type === "textarea" || f.name === "message") && (
+              <div className="flex min-w-0 flex-col gap-2">
+                <label htmlFor={`${uid}-message`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
+                  Inquiry details
+                </label>
+                <textarea
+                  id={`${uid}-message`}
+                  name="message"
+                  required
+                  rows={4}
+                  placeholder="How can Prime Medical Casualty Group assist you?"
+                  disabled={form.sent}
+                  className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
+                />
+              </div>
             )}
-          </motion.form>
-        </div>
+
+            <div className="mt-auto flex flex-col gap-3">
+              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full disabled:cursor-default disabled:opacity-60">
+                {form.sending ? sendingText : form.failed ? errorText : mainSubmitText}
+              </button>
+              <AnimatePresence>
+                {form.sent && (
+                  <motion.p
+                    role="status"
+                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={spring()}
+                    className="text-center text-[length:var(--text-body)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]"
+                  >
+                    {successText}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+          </form>
+        </motion.div>
+        {imageSrc && <ImagePanel src={imageSrc} alt={imageAlt} reduce={reduce} />}
       </div>
     </section>
   );

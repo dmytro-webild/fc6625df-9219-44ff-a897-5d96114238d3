@@ -1,154 +1,164 @@
-import { Fragment } from "react";
+import { Check, Plus } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Spec = { label: string; value: string };
+const SPRING = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const HEADER_VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
+const ITEM_VIEW = { once: true, margin: "0px 0px -10% 0px" } as const;
 
-type Plan = {
+type Spec = { label: string; value: string };
+type Button = { text: string; href: string };
+
+type ScopePlan = {
   title: string;
   description?: string;
-  price: string;
+  price?: string;
   period?: string;
+  note?: string;
   specs?: Spec[];
-  button?: { text: string; href: string };
+  features?: string[];
+  button?: Button;
+  cta?: Button;
+  highlighted?: boolean;
 };
 
 type PricingScopeColumnsProps = {
   tag?: string;
   title?: string;
+  highlight?: string;
   description?: string;
-  items?: Plan[];
+  items?: ScopePlan[];
+  enterprise?: {
+    label?: string;
+    title: string;
+    description?: string;
+    cta: Button;
+  };
   ariaLabel?: string;
   className?: string;
 };
 
 const PricingScopeColumns = ({
-  tag = "09 / Pricing",
-  title = "Clear scope. Fixed price.",
-  description = "Choose a starting point. We shape the brief, define the deliverables and build something worth noticing.",
-  items = [
-    {
-      title: "Launch",
-      description: "A sharp first impression for a new venture.",
-      price: "$4,000",
-      period: "USD / Project",
-      specs: [
-        { label: "Scope", value: "Up to 3 key pages" },
-        { label: "Timeline", value: "2 to 3 weeks" },
-        { label: "Motion", value: "Essential interactions" },
-        { label: "Development", value: "Build included" },
-      ],
-      button: { text: "Discuss your project", href: "#contact" },
-    },
-  ],
+  tag = "Partnering Frameworks",
+  title = "Clinical Partnership & Employer Solutions",
+  highlight,
+  description = "Structured emergency unit management models for hospital directors and tailored occupational health coordination for corporate employers.",
+  items = [],
+  enterprise,
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) => {
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const words = title ? title.split(/\s+/) : [];
-  const labelSteps = tag.length;
+  const reduce = useReducedMotion();
+  const count = items.length;
+  const cols = count === 1 ? "lg:grid-cols-1" : count === 2 ? "lg:grid-cols-2" : count === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-4";
 
   return (
-    <section
-      aria-label={ariaLabel ?? title ?? "Pricing"}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-        <div className="flex items-center gap-[0.875rem]">
+    <section aria-label={ariaLabel ?? [title, highlight].filter(Boolean).join(" ")} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
+        {tag && (
           <motion.p
-            initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            viewport={{ once: true }}
-            transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]"
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={HEADER_VIEW}
+            transition={SPRING}
+            className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground whitespace-nowrap"
           >
             {tag}
           </motion.p>
-        </div>
-
-        <div className="mt-[1.75rem] lg:mt-[2.5rem]">
-          <div className="flex min-w-0 flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[3rem]">
-            <h2 className="max-w-[9em] text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
-              {words.map((word, i) => (
-                <Fragment key={i}>
-                  <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-                    <motion.div
-                      initial={reduce ? false : { y: "110%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
-                      className="inline-block"
-                    >
-                      {word}
-                    </motion.div>
-                  </div>
-                  {i < words.length - 1 && " "}
-                </Fragment>
-              ))}
-            </h2>
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: "1rem" }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-                className="max-w-[40rem] text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
-              >
-                {description}
-              </motion.p>
-            )}
-          </div>
-        </div>
-
-        <ul className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[0.75rem] lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] lg:gap-[1rem]">
-          {items.map((item, index) => (
-            <motion.li
-              key={index}
-              initial={reduce ? false : "hide"}
-              whileInView="show"
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              className="h-full"
-            >
-              <motion.div
-                variants={{
-                  hide: { clipPath: "inset(100% 0% 0% 0%)" },
-                  show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: kit.slow, ease: kit.ease, delay: index * 0.08 } },
-                }}
-                className="kit-card flex h-full flex-col p-[clamp(1.25rem,1.8vw,1.5rem)] [container-type:inline-size]"
-              >
-                <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.1] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="mt-[1rem] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
-                <p className="mt-[clamp(2rem,3vw,3rem)] whitespace-nowrap text-[length:min(var(--text-h2),17cqi)] leading-[1] tracking-[var(--heading-tracking)]">{item.price}</p>
-                {item.period && <p className="mt-[0.75rem] whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{item.period}</p>}
-                {item.specs && item.specs.length > 0 && (
-                  <ul className="mt-[clamp(1.75rem,2.5vw,2.5rem)] flex flex-col gap-[1.5rem] border-t border-border pt-[1.5rem]">
-                    {item.specs.map((spec, s) => (
-                      <li key={s} className="flex flex-col gap-[0.5rem]">
-                        <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{spec.label}</p>
-                        <p className="text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{spec.value}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {item.button && (
-                  <div className="mt-auto pt-[clamp(2rem,3vw,2.5rem)]">
-                    <a href={item.button.href} className="btn-secondary w-full justify-between !px-[1.25rem] !py-[1rem]">
-                      <p className="btn-label">{item.button.text}</p>
-                      <svg aria-hidden="true" viewBox="0 0 12 12" className="size-[0.75rem]" fill="none" stroke="currentColor" strokeWidth="1.3">
-                        <path d="M2.5 9.5l7-7M4 2.5h5.5V8" />
-                      </svg>
+        )}
+        <MakroTitle
+          text={title}
+          highlight={highlight}
+          className="mt-5 max-w-[18em] text-center text-[length:var(--text-h1)] leading-[1.2] tracking-[var(--heading-tracking)]"
+        />
+        {description && (
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 72 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={HEADER_VIEW}
+            transition={SPRING}
+            className="mt-5 max-w-[34em] text-center text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground text-balance"
+          >
+            {description}
+          </motion.p>
+        )}
+        <div className="mt-[clamp(2.5rem,5vw,3.5rem)] w-full">
+          <ul className={cn("grid grid-cols-1 gap-[var(--gap)]", cols, count === 1 && "mx-auto max-w-[36rem]")}>
+            {items.map((plan, index) => {
+              const actionBtn = plan.button ?? plan.cta;
+              const featList = plan.features ?? (plan.specs ? plan.specs.map((s) => `${s.label}: ${s.value}`) : []);
+              return (
+                <motion.li
+                  key={`${index}-${plan.title}`}
+                  initial={reduce ? false : { opacity: 0, y: 48 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={ITEM_VIEW}
+                  transition={{ ...SPRING, delay: 0.1 + Math.min(index, 3) * 0.08 }}
+                  className="flex min-w-0 flex-col rounded-[var(--radius-card)] bg-card text-card-foreground p-[clamp(1.5rem,2.6vw,2.25rem)]"
+                >
+                  <h3 className="text-[length:calc(var(--text-h3)*0.85)] leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere] font-heading">{plan.title}</h3>
+                  {plan.description && (
+                    <p className="mt-2 max-w-[24em] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{plan.description}</p>
+                  )}
+                  {plan.price && (
+                    <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-col gap-1">
+                      {plan.note && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground whitespace-nowrap">{plan.note}</p>}
+                      <p className="text-[length:calc(var(--text-h1)*0.75)] leading-[1.1] tracking-[-0.04em] [overflow-wrap:anywhere] font-heading">
+                        {plan.price}
+                      </p>
+                      {plan.period && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{plan.period}</p>}
+                    </div>
+                  )}
+                  {actionBtn && (
+                    <a href={actionBtn.href} className={cn(plan.highlighted ? "btn-primary" : "btn-secondary bg-background text-foreground", "mt-[clamp(1.25rem,2.4vw,2rem)] w-full")}>
+                      {actionBtn.text}
                     </a>
-                  </div>
+                  )}
+                  <ul className="mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col">
+                    {featList.map((feature, featureIndex) => {
+                      const Icon = featureIndex === 0 ? Check : Plus;
+                      return (
+                        <li key={`${featureIndex}-${feature}`} className="flex items-start gap-3 border-b border-border py-3.5 last:border-b-0">
+                          <Icon aria-hidden="true" className="mt-[0.2em] size-4 shrink-0 text-muted-foreground" strokeWidth={1.25} />
+                          <p className="min-w-0 text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">{feature}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.li>
+              );
+            })}
+          </ul>
+          {enterprise && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 48 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={ITEM_VIEW}
+              transition={{ ...SPRING, delay: 0.1 }}
+              className="relative isolate mt-[var(--gap)] flex flex-col gap-6 overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground p-[clamp(1.5rem,2.6vw,2.25rem)] lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+            >
+              <div aria-hidden="true" className="pointer-events-none absolute -right-[10%] -top-[120%] -z-1 aspect-square w-[60%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_22%,transparent),transparent)]" />
+              <div className="flex min-w-0 flex-col items-start">
+                {enterprise.label && (
+                  <p className="rounded-full bg-accent px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-accent-foreground whitespace-nowrap">{enterprise.label}</p>
                 )}
-              </motion.div>
-            </motion.li>
-          ))}
-        </ul>
+                <h3 className={cn("text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]", enterprise.label && "mt-4")}>
+                  {enterprise.title}
+                </h3>
+                {enterprise.description && (
+                  <p className="mt-3 max-w-[34em] text-[length:var(--text-body)] leading-[1.6] text-deep-foreground/70">{enterprise.description}</p>
+                )}
+              </div>
+              <a href={enterprise.cta.href} className="btn-primary btn-lime btn-lg w-full shrink-0 lg:w-auto lg:min-w-[clamp(14rem,24vw,22rem)]">
+                {enterprise.cta.text}
+              </a>
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -1,105 +1,158 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useImageReady } from "@/components/kit/kitMotion";
+import { Sparkles } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import MakroTitle from "@/components/kit/MakroTitle";
+import Media, { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Service = { title: string; description?: string; button?: { text: string; href: string } };
+type Button = { text: string; href: string };
+
+type ServiceItem = {
+  title: string;
+  description: string;
+  button?: Button;
+  imageSrc?: string;
+  imageAlt?: string;
+};
 
 type ServicesGhostListProps = {
-  tag?: string;
-  items?: Service[];
-  description?: string;
   ariaLabel?: string;
+  tag?: string;
+  title?: string;
+  description?: string;
+  items?: ServiceItem[];
+  cta?: { text: string; href: string };
   className?: string;
 };
 
-const ServiceRow = ({ item, index }: { item: Service; index: number }) => {
-  const ref = useRef<HTMLLIElement>(null);
-  const reduce = useReducedMotion();
+const defaultImages = [
+  "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg",
+  "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928134230-l0hxeesv.jpg",
+  "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928131071-vrtgxp1q.jpg",
+  "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
+  "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928134650-59ad6ns1.jpg",
+];
+
+const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
+
+const StepCard = ({ item, index }: { item: ServiceItem; index: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const cardInView = useInView(cardRef, { once: true, margin: "0px 0px -10% 0px" });
+  const cardReady = useImageReady(cardRef, cardInView);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const solid = useTransform(scrollYProgress, [0.3, 0.45, 0.55, 0.7], [0.15, 1, 1, 0.15], { clamp: true });
-  const detail = useTransform(scrollYProgress, [0.36, 0.46, 0.54, 0.64], [0, 1, 1, 0], { clamp: true });
-  const rise = useTransform(detail, [0, 1], ["0.75rem", "0rem"]);
+  const y = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
+
+  const img = item.imageSrc || defaultImages[index % defaultImages.length];
 
   return (
-    <li ref={ref} className="border-b border-foreground/15 py-[clamp(1rem,1.7vw,1.5rem)]">
-      <div className="flex items-baseline gap-[clamp(0.75rem,1.4vw,1.25rem)]">
-        <p className="w-[2ch] shrink-0 font-mono text-[length:var(--text-label)] leading-[1.15] text-muted-foreground">{String(index + 1).padStart(2, "0")}</p>
-        <motion.h3
-          style={reduce ? undefined : { opacity: solid }}
-          className="min-w-0 text-[length:min(var(--text-h1),11cqi)] leading-[1.05] tracking-[-0.06em] [overflow-wrap:anywhere]"
-        >
-          {item.title}
-        </motion.h3>
+    <motion.article
+      ref={cardRef}
+      initial={reduceMotion ? false : { opacity: 0, y: 64 }}
+      animate={cardInView && cardReady ? { opacity: 1, y: 0 } : undefined}
+      transition={{ ...reveal, delay: index * 0.12 }}
+      className="flex flex-col rounded-[var(--radius-card)] bg-card p-[8px] text-card-foreground"
+    >
+      <div ref={ref} data-wash-frame="" className="relative isolate aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-deep/30">
+        <Media src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" data-wash="" className="absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[48px] saturate-[0.6]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-card/40 via-card/15 to-deep/5" />
+        <div className="absolute inset-[clamp(20px,9%,36px)] overflow-hidden rounded-[var(--radius-image)] shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--deep)_45%,transparent)]">
+          <MotionMedia
+            src={img}
+            alt={item.imageAlt ?? item.title}
+            loading="lazy"
+            decoding="async"
+            style={{ y, scale: 1.15 }}
+            className="size-full object-cover"
+          />
+        </div>
       </div>
-      {(item.description || item.button) && (
-        <motion.div
-          style={reduce ? undefined : { opacity: detail, y: rise }}
-          className="mt-3 flex flex-col items-start gap-4 pl-[calc(2ch+clamp(0.75rem,1.4vw,1.25rem))] lg:flex-row lg:items-baseline lg:justify-between lg:gap-[var(--gap)]"
-        >
-          {item.description && <p className="max-w-[30em] text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{item.description}</p>}
-          {item.button && (
-            <a href={item.button.href} className="btn-link shrink-0 gap-3">
-              <p className="whitespace-nowrap">{item.button.text}</p>
-              <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <path d="M3 9l6-6M4 3h5v5" />
-              </svg>
-            </a>
-          )}
-        </motion.div>
-      )}
-    </li>
+      <div className="flex flex-1 flex-col justify-between gap-[10px] px-[clamp(16px,2vw,24px)] pb-[clamp(16px,2vw,24px)] pt-[clamp(20px,2.4vw,28px)]">
+        <div>
+          <p aria-hidden="true" className="flex size-[32px] items-center justify-center rounded-full bg-accent text-[length:var(--text-small)] leading-none text-accent-foreground font-semibold">
+            {String(index + 1).padStart(2, "0")}
+          </p>
+          <h3 className="mt-[10px] text-[length:calc(var(--text-h3)*0.8)] leading-[1.35] tracking-[-0.02em] text-balance [overflow-wrap:anywhere] font-heading">{item.title}</h3>
+          <p className="mt-2 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>
+        </div>
+        {item.button && (
+          <a href={item.button.href} className="btn-secondary btn-sm mt-4 self-start">
+            {item.button.text}
+          </a>
+        )}
+      </div>
+    </motion.article>
   );
 };
 
 const ServicesGhostList = ({
-  tag = "05 / Services",
-  items = [
-    { title: "Brand strategy", description: "Positioning, naming and a story your whole team can tell the same way." },
-    { title: "Visual identity", description: "Logo, type, colour and a system that holds from a favicon to a billboard." },
-    { title: "Web design", description: "Sites designed around one clear idea, page by page and state by state." },
-    { title: "Development", description: "Fast, accessible builds your team can edit without calling us." },
-    { title: "Motion", description: "Movement that explains the product and gives the brand a pulse." },
-  ],
-  description = "One connected process. A clear deliverable at every stage.",
   ariaLabel,
+  tag = "Clinical Capabilities & Scope",
+  title = "Clinical Capabilities Across All Units",
+  description = "Verified clinical scope provided across Netcare N17 Springs, Netcare Pretoria East, and Netcare Kroon Hospital.",
+  items = [],
+  cta,
   className,
 }: ServicesGhostListProps) => {
-  const reduce = useReducedMotion();
-  const typing = (tag?.length ?? 0) * 0.02;
+  const reduceMotion = useReducedMotion();
+  const steps = items;
+
+  if (steps.length === 0) return null;
 
   return (
-    <section
-      aria-label={ariaLabel ?? tag ?? "Services"}
-      className={cn("relative py-[var(--section-space)] text-foreground", className)}
-    >
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
+    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
         {tag && (
-          <div className="flex flex-wrap items-center gap-x-[14px] gap-y-1 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]">
-            {tag && (
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true }}
-                transition={{ duration: typing, ease: "linear" }}
-                className="whitespace-nowrap"
-              >
-                {tag}
-              </motion.p>
-            )}
-          </div>
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEW}
+            transition={reveal}
+            className="mb-[20px] flex max-w-full items-center gap-[8px] rounded-full bg-card py-[4px] pl-[4px] pr-[14px] text-card-foreground"
+          >
+            <div className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-background">
+              <Sparkles aria-hidden="true" className="size-[14px]" strokeWidth={1.5} />
+            </div>
+            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+          </motion.div>
         )}
-        <div className="flex flex-col gap-[clamp(1.5rem,3vw,2.5rem)]">
-          <ul className="border-t border-foreground/15 [container-type:inline-size]">
-            {items.map((item, index) => (
-              <ServiceRow key={index} item={item} index={index} />
-            ))}
-          </ul>
-          {description && <p className="max-w-[32em] text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">{description}</p>}
-        </div>
+        <MakroTitle text={title} className="max-w-[20ch] text-[length:var(--text-h1)] leading-[1.2]" />
+        {description && (
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEW}
+            transition={{ ...reveal, delay: 0.15 }}
+            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
+          >
+            {description}
+          </motion.p>
+        )}
       </div>
+      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)]", steps.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : steps.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3")}>
+        {steps.map((item, index) => (
+          <StepCard key={index} item={item} index={index} />
+        ))}
+      </div>
+      {cta && (
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEW}
+          transition={{ ...reveal, delay: 0.3 }}
+          className="mx-auto mt-[clamp(2.5rem,5vw,3.5rem)] flex w-[var(--container)] justify-center"
+        >
+          <a href={cta.href} className="btn-primary">
+            {cta.text}
+          </a>
+        </motion.div>
+      )}
     </section>
   );
 };

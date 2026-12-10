@@ -1,107 +1,201 @@
-import { Fragment } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import { useImageReady } from "@/components/kit/kitMotion";
+import MakroCounter from "@/components/kit/MakroCounter";
+import MakroTitle from "@/components/kit/MakroTitle";
+import Media, { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Principle = { title: string; description?: string };
+type BentoRow = {
+  label: string;
+  value?: string;
+};
+
+type ProcessItem = {
+  tag?: string;
+  title: string;
+  description?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  value?: string;
+  valueLabel?: string;
+  rows?: BentoRow[];
+  tags?: string[];
+};
 
 type ProcessBentoPanelsProps = {
+  ariaLabel?: string;
   tag?: string;
   title?: string;
   description?: string;
-  items?: Principle[];
-  ariaLabel?: string;
+  items?: ProcessItem[];
+  backgroundImageSrc?: string;
   className?: string;
 };
 
-const defaultItems: Principle[] = [
-  { title: "Listen first", description: "We start with your goals, your customers and what is not working yet." },
-  { title: "Keep it clear", description: "One idea at a time, said simply, so people understand you fast." },
-  { title: "Build to last", description: "Work that holds up as you grow, and that your team can run on its own." },
-  { title: "Stay close", description: "A small team, regular check-ins and one person who owns the timeline." },
-];
+const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const small = { type: "spring", bounce: 0.2, duration: 0.4 } as const;
 
-const ProcessBentoPanels = ({
-  tag = "03 / Our approach",
-  title = "How we work.",
-  description = "A few simple principles behind every project.",
-  items = defaultItems,
-  ariaLabel,
-  className,
-}: ProcessBentoPanelsProps) => {
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const words = title ? title.split(/\s+/) : [];
-  const labelSteps = tag.length;
+const tilts = [-14, 6, -4, 10, -8, 3, 12, -10];
+
+const BentoArticle = ({ reduce, variants, className, children }: { reduce: boolean | null; variants: Variants; className: string; children: ReactNode }) => {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const ready = useImageReady(ref, inView);
+  return (
+    <motion.article ref={ref} initial={reduce ? false : "hidden"} animate={reduce || (inView && ready) ? "shown" : "hidden"} variants={variants} className={className}>
+      {children}
+    </motion.article>
+  );
+};
+
+const ProcessBentoPanels = ({ ariaLabel, tag, title = "Four Connected Themes", description, items = [], backgroundImageSrc, className }: ProcessBentoPanelsProps) => {
+  const reduceMotion = useReducedMotion();
+
+  if (items.length === 0) return null;
+
+  const wash = backgroundImageSrc ?? items.find((item) => item.imageSrc)?.imageSrc;
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "Approach"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-        {tag && (
-          <motion.p
-            initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            viewport={{ once: true }}
-            transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="self-start whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]"
-          >
-            {tag}
-          </motion.p>
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)] text-foreground", className)}>
+      <div className={cn("relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)]", wash ? "text-white" : "text-deep-foreground")}>
+        {wash && (
+          <>
+            <Media
+              src={wash}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              data-wash=""
+              className="pointer-events-none absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[56px] saturate-[0.6]"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 bg-linear-to-b from-black/60 via-black/40 to-black/65" />
+          </>
         )}
-
-        <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[5rem]">
-          <h2 className="min-w-0 text-balance text-[length:var(--text-h2)] [overflow-wrap:anywhere]">
-            {words.map((word, i) => (
-              <Fragment key={i}>
-                <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-                {i < words.length - 1 && " "}
-              </Fragment>
-            ))}
-          </h2>
-          {description && (
+        <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
+          {tag && (
             <motion.p
-              initial={reduce ? false : { opacity: 0, y: "1rem" }}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-              className="max-w-[18rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.045em]"
+              transition={reveal}
+              className={cn("mb-[20px] whitespace-nowrap rounded-full px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5]", wash ? "bg-white/10 text-white" : "bg-deep-foreground/10 text-deep-foreground")}
+            >
+              {tag}
+            </motion.p>
+          )}
+          <MakroTitle text={title} className="max-w-[20ch] text-[length:var(--text-h1)] leading-[1.2]" />
+          {description && (
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 72 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...reveal, delay: 0.15 }}
+              className={cn("mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance", wash ? "text-white/70" : "text-deep-foreground/70")}
             >
               {description}
             </motion.p>
           )}
         </div>
-
-        <ul className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-[0.75rem] lg:grid-cols-2 lg:gap-[1rem] xl:grid-cols-4">
-          {items.map((item, i) => (
-            <motion.li
-              key={i}
-              initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
-              className={cn("flex min-h-[15rem] flex-col justify-between gap-[2rem] p-[1.75rem] lg:min-h-[19rem]", i === 0 ? "bg-accent text-accent-foreground" : "kit-card")}
-            >
-              <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]">{`${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
-              <div className="flex flex-col gap-[0.75rem]">
-                <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.02] [overflow-wrap:anywhere]">{item.title}</h3>
-                {item.description && <p className="max-w-[26rem] text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] opacity-80">{item.description}</p>}
-              </div>
-            </motion.li>
-          ))}
-        </ul>
+        <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-2">
+          {items.map((item, index) => {
+            const photo = Boolean(item.imageSrc);
+            const rows = (item.rows ?? []).slice(0, 4);
+            const pills = (item.tags ?? []).slice(0, 8);
+            return (
+              <BentoArticle
+                key={index}
+                reduce={reduceMotion}
+                variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 2) * 0.1 } } }}
+                className={cn(
+                  "relative isolate flex min-h-[16rem] flex-col items-start overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-left ring-1 ring-inset backdrop-blur-xl",
+                  photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
+                )}
+              >
+                {item.imageSrc && (
+                  <>
+                    <MotionMedia
+                      src={item.imageSrc}
+                      alt={item.imageAlt ?? ""}
+                      loading="lazy"
+                      decoding="async"
+                      variants={{ hidden: { scale: 1.18 }, shown: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.1 } } }}
+                      className="absolute inset-0 -z-2 size-full object-cover"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-black/70 via-black/25 to-black/10" />
+                  </>
+                )}
+                {item.tag && (
+                  <p
+                    className={cn(
+                      "mb-[16px] w-fit max-w-full rounded-full px-[12px] py-[4px] text-[length:var(--text-label)] leading-[1.5]",
+                      photo ? "bg-white/15 text-white backdrop-blur-md" : "bg-accent text-accent-foreground",
+                    )}
+                  >
+                    {item.tag}
+                  </p>
+                )}
+                <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
+                {item.description && (
+                  <p className={cn("mt-[10px] text-[length:var(--text-body-lg)] leading-[1.5] text-balance", photo ? "text-white/85" : "text-deep-foreground/75")}>
+                    {item.description}
+                  </p>
+                )}
+                {item.value ? (
+                  <motion.div
+                    variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: 0.3 } } }}
+                    className="mt-auto flex w-full flex-col items-start gap-[6px] pt-[24px]"
+                  >
+                    <MakroCounter
+                      value={item.value}
+                      className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] leading-[1.05] tracking-[var(--heading-tracking)]"
+                    />
+                    {item.valueLabel && <p className={cn("text-[length:var(--text-body)] leading-[1.4]", photo ? "text-white/60" : "text-deep-foreground/60")}>{item.valueLabel}</p>}
+                  </motion.div>
+                ) : rows.length > 0 ? (
+                  <div className="mt-auto flex w-full flex-col gap-[8px] pt-[24px]">
+                    {rows.map((row, rowIndex) => (
+                      <motion.div
+                        key={rowIndex}
+                        variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...small, delay: 0.3 + rowIndex * 0.1 } } }}
+                        className="flex items-center justify-between gap-[16px] rounded-[var(--radius-image)] bg-card px-[16px] py-[14px] text-left text-card-foreground"
+                      >
+                        <p className="min-w-0 text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{row.label}</p>
+                        {row.value && (
+                          <p className={cn("shrink-0 whitespace-nowrap rounded-full px-[10px] py-[2px] text-[length:var(--text-small)] leading-[1.5]", rowIndex === 0 ? "bg-accent text-accent-foreground" : "bg-background text-foreground")}>
+                            {row.value}
+                          </p>
+                        )}
+                      </motion.div>
+                    ))}
+                  </div>
+                ) : pills.length > 0 ? (
+                  <div className="mt-auto flex w-full flex-wrap content-start gap-[8px] pt-[24px]">
+                    {pills.map((pill, pillIndex) => (
+                      <motion.p
+                        key={pillIndex}
+                        variants={{
+                          hidden: { opacity: 0, y: -160, rotate: tilts[pillIndex % tilts.length] * 2 },
+                          shown: { opacity: 1, y: 0, rotate: tilts[pillIndex % tilts.length], transition: { ...reveal, delay: 0.1 + pillIndex * 0.05 } },
+                        }}
+                        className={cn(
+                          "max-w-full whitespace-nowrap rounded-full px-[18px] py-[8px] text-[length:var(--text-body-lg)] leading-[1.4]",
+                          photo ? "bg-white/20 text-white backdrop-blur-md" : pillIndex % 3 === 0 ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground",
+                        )}
+                      >
+                        {pill}
+                      </motion.p>
+                    ))}
+                  </div>
+                ) : null}
+              </BentoArticle>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
