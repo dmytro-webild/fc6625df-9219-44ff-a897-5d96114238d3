@@ -1,0 +1,65 @@
+import { Outlet } from "react-router-dom";
+import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
+import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarMenuPill
+          brand="PMCG"
+          navItems={[
+            {
+              name: "Our Units",
+              href: "#gallery"
+            },
+            {
+              name: "Services",
+              href: "#services"
+            },
+            {
+              name: "Governance",
+              href: "#process"
+            },
+            {
+              name: "Community",
+              href: "#testimonial"
+            },
+            {
+              name: "Contact",
+              href: "#contact"
+            }
+          ]}
+          contact={{
+            text: "info@casualtygroup.co.za",
+            href: "mailto:info@casualtygroup.co.za"
+          }}
+        />
+      </header>
+      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" data-section="footer" className="relative z-[45]">
+        <FooterWordmarkLanding
+          brand="Prime Medical Casualty Group"
+          links={[
+            {
+              text: "Privacy & POPIA Notice",
+              href: "#"
+            },
+            {
+              text: "Terms & Conditions",
+              href: "#"
+            },
+            {
+              text: "LinkedIn",
+              href: "https://www.linkedin.com/company/prime-medical-casualty-group/"
+            }
+          ]}
+          tagline="Emergency care, clinical leadership and learning, centred on people."
+          copyright="© 2026 Prime Medical Casualty Group. All rights reserved."
+        />
+      </footer>
+    </div>
+  );
+}
