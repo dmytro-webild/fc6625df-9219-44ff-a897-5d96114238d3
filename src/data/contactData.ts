@@ -1,0 +1,100 @@
+export interface UnitContactInfo {
+  id: string;
+  name: string;
+  region: string;
+  address: string;
+  phoneMain: string;
+  phoneMainTel: string;
+  phoneCasualty: string;
+  phoneCasualtyTel: string;
+  emergencyHours: string;
+  leadDoctor: string;
+  entranceInfo: string;
+  directionsUrl: string;
+  image: string;
+  imageAlt: string;
+  capabilities: string[];
+}
+
+export const GENERAL_CONTACT_EMAIL = "Cordelia@casualtygroup.co.za";
+
+export const HOSPITAL_UNITS: UnitContactInfo[] = [
+  {
+    id: "n17",
+    name: "Netcare N17 Hospital",
+    region: "Springs, East Rand, Gauteng",
+    address: "Tonk Meter Drive, Selection Park, Springs, 1559",
+    phoneMain: "011 365 1555",
+    phoneMainTel: "+27113651555",
+    phoneCasualty: "",
+    phoneCasualtyTel: "",
+    emergencyHours: "24 Hours / 365 Days",
+    leadDoctor: "Dr Siyabonga Mavuso",
+    entranceInfo:
+      "Primary Emergency Casualty Entrance via Tonk Meter Drive main gate. Direct ambulance transfer bay and dedicated emergency patient parking.",
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Netcare+N17+Hospital+Tonk+Meter+Drive+Springs",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg",
+    imageAlt: "Netcare N17 Hospital Casualty Department Springs",
+    capabilities: [
+      "24/7 Level-1 Acute Trauma Triage",
+      "Dedicated Emergency Doctor Staffing",
+      "Ambulance Direct Transfer Bay",
+      "On-site Diagnostic X-Ray & CT Imaging",
+      "Statutory IOD / COIDA Processing",
+    ],
+  },
+  {
+    id: "pretoria-east",
+    name: "Netcare Pretoria East Hospital",
+    region: "Pretoria, Gauteng",
+    address: "Cnr Garsfontein Rd & Netcare Rd, Moreleta Park, Pretoria, 0044",
+    phoneMain: "",
+    phoneMainTel: "",
+    phoneCasualty: "",
+    phoneCasualtyTel: "",
+    emergencyHours: "24 Hours / 365 Days",
+    leadDoctor: "Dr Tyler McKee",
+    entranceInfo:
+      "Emergency Casualty Entrance located on Netcare Road. Dedicated triage bay, rapid cardiac stabilization suite, and visitor parking.",
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Netcare+Pretoria+East+Hospital+Moreleta+Park+Pretoria",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
+    imageAlt: "Netcare Pretoria East Hospital Emergency Department",
+    capabilities: [
+      "High-Acuity Emergency Casualty Unit",
+      "Advanced Resuscitation Suites",
+      "Cardiovascular & Specialist On-Call Integration",
+      "Continuous Quality & Audit Monitoring",
+      "Dedicated Pediatric Triage Bay",
+    ],
+  },
+  {
+    id: "kroonstad",
+    name: "Netcare Kroon Hospital",
+    region: "Kroonstad, Free State",
+    address: "1 Du Plessis Street, Kroonstad, 9499",
+    phoneMain: "",
+    phoneMainTel: "",
+    phoneCasualty: "",
+    phoneCasualtyTel: "",
+    emergencyHours: "24 Hours / 365 Days",
+    leadDoctor: "Dr Therese Van Graan",
+    entranceInfo:
+      "Main entrance on 1 Du Plessis Street. 24/7 Regional trauma triage, outpatient care desk, and emergency ambulance reception.",
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Netcare+Kroon+Hospital+1+Du+Plessis+Street+Kroonstad",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928134650-59ad6ns1.jpg",
+    imageAlt: "Netcare Kroon Hospital Casualty Department Kroonstad",
+    capabilities: [
+      "24/7 Regional Emergency Casualty Care",
+      "Full General Practice & Emergency Doctor Staffing",
+      "Workplace & IOD Injury Triage",
+      "Rural Clinic Transfer Protocol",
+      "Community Outreach & Emergency Support",
+    ],
+  },
+];

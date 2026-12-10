@@ -1,5 +1,7 @@
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import Media from "@/components/kit/Media";
+import { GENERAL_CONTACT_EMAIL } from "@/data/contactData";
+import { Briefcase, Lock, CheckCircle } from "lucide-react";
 
 export default function EducationPage() {
   const verifiedLectures = [
@@ -53,20 +55,20 @@ export default function EducationPage() {
     <div className="pt-24 pb-16 bg-background text-foreground">
       {/* Header Banner */}
       <section className="w-[var(--container)] mx-auto px-4 py-12 border-b border-border">
-        <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
+        <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 font-medium">
           Professional Education & Careers
         </p>
         <h1 className="text-[length:var(--text-h1)] font-heading leading-[1.2] tracking-[var(--heading-tracking)] text-foreground">
-          Continuing Medical Education & Doctor Careers
+          Continuing Medical Education & Professional Careers
         </h1>
         <p className="mt-4 max-w-2xl text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
-          PMCG is committed to advancing clinical competence. We host CPD-accredited lectures, clinical workshops, and offer structured career placement across our Netcare casualty units.
+          PMCG is committed to advancing emergency medical competence. We host CPD-accredited lectures, clinical workshops, and welcome general expressions of interest from qualified emergency practitioners.
         </p>
       </section>
 
-      {/* "Learning that strengthens care" Section (Featured Professional Photography) */}
+      {/* Philosophy Section */}
       <section className="w-[var(--container)] mx-auto px-4 py-[var(--section-space)]">
-        <div className="border border-border bg-card rounded-[var(--radius-card)] text-card-foreground overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
+        <div className="border border-border bg-card rounded-[var(--radius-card)] text-card-foreground overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center shadow-xs">
           <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[440px] overflow-hidden bg-muted">
             <Media
               src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg"
@@ -75,7 +77,7 @@ export default function EducationPage() {
             />
           </div>
           <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
-            <span className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-4">
+            <span className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-4 font-medium">
               01 / Core Educational Philosophy
             </span>
             <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-4">
@@ -88,19 +90,19 @@ export default function EducationPage() {
               <a href="#active-lectures" className="btn-primary btn-sm">
                 View Active CME Series &rarr;
               </a>
-              <a href="#past-archive" className="btn-secondary btn-sm bg-background text-foreground">
-                Past-Event Archive
+              <a href="#careers-expression" className="btn-secondary btn-sm bg-background text-foreground">
+                General Career Expression &rarr;
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CME Educational Series & Verified CPD Accreditation */}
+      {/* CME Educational Series */}
       <section id="active-lectures" className="w-[var(--container)] mx-auto px-4 py-[var(--section-space)] border-t border-border">
         <div className="flex flex-col md:flex-row items-start justify-between mb-12 gap-4">
           <div>
-            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
+            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 font-medium">
               02 / Active CME Series
             </p>
             <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground">
@@ -114,7 +116,7 @@ export default function EducationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
           {verifiedLectures.map((lec, i) => (
-            <div key={i} className="border border-border p-[clamp(1.25rem,2vw,1.75rem)] bg-card text-card-foreground rounded-[var(--radius-card)] flex flex-col justify-between">
+            <div key={i} className="border border-border p-[clamp(1.25rem,2vw,1.75rem)] bg-card text-card-foreground rounded-[var(--radius-card)] flex flex-col justify-between shadow-xs">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <span className="rounded-full bg-accent/15 px-3 py-1 text-[length:var(--text-small)] text-accent font-medium">
@@ -138,7 +140,7 @@ export default function EducationPage() {
                 <span className="text-[length:var(--text-small)] text-muted-foreground block mb-3">
                   Format: {lec.date}
                 </span>
-                <a href="#contact" className="btn-secondary bg-background text-foreground w-full text-center text-[length:var(--text-small)]">
+                <a href="#cme-form" className="btn-secondary bg-background text-foreground w-full text-center text-[length:var(--text-small)]">
                   Register Interest for Session
                 </a>
               </div>
@@ -147,11 +149,11 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* Past-Event Archive (Featured: Kroonstad CME Day 24 October 2026) */}
+      {/* Past-Event Archive */}
       <section id="past-archive" className="py-[var(--section-space)] border-t border-border bg-card/40">
         <div className="w-[var(--container)] mx-auto px-4">
           <div className="max-w-3xl mb-12">
-            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
+            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 font-medium">
               03 / Academic Records
             </p>
             <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-4">
@@ -166,7 +168,7 @@ export default function EducationPage() {
             {pastEventArchive.map((event, idx) => (
               <div
                 key={idx}
-                className="border border-border bg-card text-card-foreground rounded-[var(--radius-card)] p-[clamp(1.5rem,2.5vw,2.25rem)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                className="border border-border bg-card text-card-foreground rounded-[var(--radius-card)] p-[clamp(1.5rem,2.5vw,2.25rem)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xs"
               >
                 <div className="lg:col-span-5 aspect-[16/10] overflow-hidden rounded-[var(--radius-image)] bg-muted">
                   <Media
@@ -224,83 +226,169 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* Doctor Placement & Career Opportunities */}
-      <section className="py-[var(--section-space)] border-t border-border">
+      {/* Careers Section - Expression of Interest Only */}
+      <section id="careers-expression" className="py-[var(--section-space)] border-t border-border">
         <div className="w-[var(--container)] mx-auto px-4">
-          <div className="max-w-3xl">
-            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
-              04 / Join PMCG
+          <div className="max-w-3xl mb-10">
+            <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 font-medium">
+              04 / Work With PMCG
             </p>
-            <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-6">
-              Clinical Careers & Doctor Placement
+            <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-4">
+              Clinical Careers & Expression of Interest
             </h2>
-            <p className="text-[length:var(--text-body-lg)] text-muted-foreground mb-8 leading-relaxed">
-              We offer full-time and sessional emergency doctor positions at Netcare N17 (Springs), Netcare Pretoria East (Pretoria), and Netcare Kroon Hospital (Kroonstad). Grow your acute care skills within a supportive clinical governance framework.
+            <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+              We welcome general expressions of interest from registered Emergency Medical Officers, Sessional Doctors, and Trauma Nursing Specialists. While specific vacancies are filled periodically, qualified healthcare professionals may submit their CV for future placement consideration across Netcare N17, Netcare Pretoria East, and Netcare Kroon Hospital.
             </p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--gap)]">
-              <div className="bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)]">
-                <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground mb-2">Full-Time Medical Officers</h3>
-                <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-relaxed">
-                  Competitive remuneration, structured shift rosters, full M&M audit participation, and sponsored CPD event access.
-                </p>
-                <span className="text-[length:var(--text-small)] text-muted-foreground font-medium block">Requirements: MBChB + HPCSA + ACLS/ATLS</span>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--gap)] mb-12">
+            <div className="bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)] shadow-xs">
+              <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground mb-2 flex items-center gap-2">
+                <Briefcase className="size-5 text-accent" /> Full-Time & Sessional Emergency Officers
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-relaxed">
+                Structured clinical shift rosters, multidisciplinary M&M participation, competitive rates, and full academic CPD support.
+              </p>
+              <ul className="space-y-2 text-[length:var(--text-small)] text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="size-4 text-accent shrink-0" />
+                  <span>HPCSA Independent Practice Registration (MBChB)</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="size-4 text-accent shrink-0" />
+                  <span>Valid ACLS, ATLS & APLS certifications preferred</span>
+                </li>
+              </ul>
+            </div>
 
-              <div className="bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)]">
-                <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground mb-2">Sessional Emergency Physicians</h3>
-                <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-relaxed">
-                  Flexible shift scheduling for general practitioners seeking acute casualty experience and ongoing peer clinical support.
-                </p>
-                <span className="text-[length:var(--text-small)] text-muted-foreground font-medium block">Units: Springs / Pretoria / Kroonstad</span>
+            <div className="bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)] shadow-xs">
+              <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground mb-2 flex items-center gap-2">
+                <Lock className="size-5 text-accent" /> Secure & Confidential File Handling
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground mb-4 leading-relaxed">
+                All uploaded CVs and credentials are encrypted and processed strictly in accordance with POPIA compliance guidelines for medical recruitment purposes only.
+              </p>
+              <div className="p-3 bg-background rounded-[var(--radius-image)] border border-border/60 text-[11px] text-muted-foreground">
+                Allowed formats: PDF or DOCX (max 5MB). Direct submission fallback:{" "}
+                <a href={`mailto:${GENERAL_CONTACT_EMAIL}`} className="underline font-semibold text-foreground">
+                  {GENERAL_CONTACT_EMAIL}
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Registration / Application Form */}
-      <div id="contact" className="pt-12">
+      {/* Form 1: CME & Lecture Registration */}
+      <div id="cme-form" className="pt-8 border-t border-border">
         <ContactUnderlineForm
-          title="CPD Registration & Doctor Applications"
+          title="CPD Lecture & Event Registration"
+          formTitle="Register for CME Academic Sessions"
           fields={[
             {
               name: "fullName",
-              label: "Full Name & Qualifications",
+              label: "Full Name & Professional Designation",
               type: "text",
               placeholder: "Dr / Sr Full Name (MBChB, DipPEC, etc.)",
               required: true,
             },
             {
               name: "hpcsa",
-              label: "HPCSA / Professional Council Number",
+              label: "HPCSA / Professional Registration Number",
               type: "text",
-              placeholder: "MP 0000000",
+              placeholder: "e.g. MP 0000000",
               required: true,
             },
             {
               name: "email",
               label: "Email Address",
               type: "email",
-              placeholder: "",
+              placeholder: GENERAL_CONTACT_EMAIL,
               required: true,
             },
             {
               name: "phone",
-              label: "Contact Number",
+              label: "Contact Phone Number",
               type: "tel",
-              placeholder: "",
+              placeholder: "011 365 1555",
               required: true,
             },
             {
               name: "message",
-              label: "Application / Lecture Enquiry",
+              label: "Lecture Selection & Details",
               type: "textarea",
-              placeholder: "State which CPD lecture or doctor placement opportunity interests you",
+              placeholder: "State which active CME session or academic workshop you wish to attend...",
               required: true,
             },
           ]}
-          button={{ text: "Submit Professional Application" }}
+          servicesLabel="Select Academic Event"
+          services={[
+            "Acute Trauma & Airway Management Lecture",
+            "Paediatric Emergency Triage Seminar",
+            "COIDA Medico-Legal Workshop",
+            "General CPD Points Inquiry",
+          ]}
+          button={{ text: "Register for CME Session" }}
+        />
+      </div>
+
+      {/* Form 2: Career Expression of Interest */}
+      <div id="careers-form" className="pt-8 border-t border-border">
+        <ContactUnderlineForm
+          title="General Career Expression of Interest"
+          formTitle="Submit Professional CV & Application"
+          fields={[
+            {
+              name: "fullName",
+              label: "Full Name & Medical Qualifications",
+              type: "text",
+              placeholder: "Dr / Sr Full Name",
+              required: true,
+            },
+            {
+              name: "hpcsa",
+              label: "HPCSA / Nursing Council Number",
+              type: "text",
+              placeholder: "MP / SANC Registration Number",
+              required: true,
+            },
+            {
+              name: "email",
+              label: "Contact Email Address",
+              type: "email",
+              placeholder: GENERAL_CONTACT_EMAIL,
+              required: true,
+            },
+            {
+              name: "phone",
+              label: "Mobile / Phone Number",
+              type: "tel",
+              placeholder: "011 365 1555",
+              required: true,
+            },
+            {
+              name: "preferredUnit",
+              label: "Preferred Hospital Location",
+              type: "text",
+              placeholder: "Netcare N17 Springs / Pretoria East / Kroonstad / All",
+              required: false,
+            },
+            {
+              name: "cvDetails",
+              label: "Clinical Experience & Qualification Summary",
+              type: "textarea",
+              placeholder: "Provide brief details on your trauma/casualty experience, ACLS/ATLS status, and availability. Attachment link or note PDF submission.",
+              required: true,
+            },
+          ]}
+          servicesLabel="Select Placement Role"
+          services={[
+            "Full-Time Medical Officer",
+            "Sessional Emergency Physician",
+            "Trauma Triage Nurse Specialist",
+            "Casualty Practice Coordinator",
+          ]}
+          button={{ text: "Submit Career Expression of Interest" }}
         />
       </div>
     </div>

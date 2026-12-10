@@ -70,8 +70,8 @@ const ContactUnderlineForm = ({
   formTitle = "Send an Inquiry",
   fields = [
     { name: "fullName", label: "Full name", type: "text", placeholder: "Your full name", required: true },
-    { name: "email", label: "Email address", type: "email", placeholder: "info@casualtygroup.co.za", required: true },
-    { name: "phone", label: "Phone number", type: "tel", placeholder: "+27 11 365 1555", required: false },
+    { name: "email", label: "Email address", type: "email", placeholder: "Cordelia@casualtygroup.co.za", required: true },
+    { name: "phone", label: "Phone number", type: "tel", placeholder: "011 365 1555", required: false },
     { name: "organization", label: "Hospital or Company Name", type: "text", placeholder: "Organization name", required: false },
     { name: "message", label: "Inquiry details", type: "textarea", placeholder: "How can Prime Medical Casualty Group assist you?", required: true },
   ],
@@ -87,7 +87,7 @@ const ContactUnderlineForm = ({
   submitText,
   successText = "Thank you. Your inquiry has been submitted to PMCG administration.",
   sendingText = "Submitting inquiry...",
-  errorText = "Error sending. Please try again or email info@casualtygroup.co.za.",
+  errorText = "Error sending. Please email Cordelia@casualtygroup.co.za directly.",
   imageSrc = "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256520-71llf7tf.jpg",
   imageAlt = "PMCG Administration Team",
   ariaLabel,
@@ -193,6 +193,12 @@ const ContactUnderlineForm = ({
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary w-full disabled:cursor-default disabled:opacity-60">
                 {form.sending ? sendingText : form.failed ? errorText : mainSubmitText}
               </button>
+              <p className="text-[11px] text-center text-muted-foreground">
+                General administration contact:{" "}
+                <a href="mailto:Cordelia@casualtygroup.co.za" className="underline hover:text-foreground">
+                  Cordelia@casualtygroup.co.za
+                </a>
+              </p>
               <AnimatePresence>
                 {form.sent && (
                   <motion.p

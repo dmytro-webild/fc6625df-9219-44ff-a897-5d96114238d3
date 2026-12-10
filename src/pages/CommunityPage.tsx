@@ -1,42 +1,15 @@
 import { motion, useReducedMotion } from "motion/react";
 import MakroTitle from "@/components/kit/MakroTitle";
-import Media, { MotionMedia } from "@/components/kit/Media";
+import Media from "@/components/kit/Media";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
+import EditablePhotoCollections from "@/components/sections/gallery/EditablePhotoCollections";
+import { GENERAL_CONTACT_EMAIL } from "@/data/contactData";
 import { List, CheckCircle2 } from "lucide-react";
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 
 export default function CommunityPage() {
   const reduce = useReducedMotion();
-
-  const projectFrameworks = [
-    {
-      title: "School Emergency Literacy & Basic First-Aid",
-      category: "Educational Outreach",
-      status: "Approved Structural Framework",
-      location: "Springs & Pretoria High Schools",
-      summary:
-        "Structured awareness workshops aimed at educating high school learners on recognizing medical emergencies, basic CPR steps, and calling emergency services rapidly.",
-      contribution:
-        "PMCG emergency doctors and clinical staff facilitate interactive sessions and provide educational material for participating schools.",
-      photo:
-        "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg",
-      photoAlt: "PMCG Clinical Lead Conducting Community Health Session",
-    },
-    {
-      title: "Public Health Awareness & Blood Donation Support",
-      category: "Public Health Initiative",
-      status: "Approved Structural Framework",
-      location: "East Rand & Pretoria Regional Centers",
-      summary:
-        "Community health campaigns focused on cardiovascular health awareness, seasonal influenza prevention, and blood donation participation support.",
-      contribution:
-        "Medical staff consultation, health screening guidance, and educational distribution during national health awareness awareness weeks.",
-      photo:
-        "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg",
-      photoAlt: "PMCG Medical Professionals Engaging in Public Health Guidance",
-    },
-  ];
 
   const appear = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 32 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { ...spring, delay } };
@@ -46,8 +19,8 @@ export default function CommunityPage() {
       {/* Hero / Header Section */}
       <section className="relative overflow-hidden pt-[clamp(6.5rem,9vw,8.5rem)] pb-[clamp(3rem,5vw,4.5rem)] text-foreground">
         <div className="mx-auto flex w-[var(--container)] flex-col items-center text-center">
-          <motion.div {...appear(0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground">
-            <List aria-hidden="true" className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
+          <motion.div {...appear(0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground shadow-xs">
+            <List aria-hidden="true" className="size-4 shrink-0 text-accent opacity-90" strokeWidth={1.5} />
             <p className="truncate text-[length:var(--text-label)] leading-[1.5]">Community & Corporate Social Investment (CSI)</p>
           </motion.div>
 
@@ -68,8 +41,8 @@ export default function CommunityPage() {
 
       {/* Intro Feature Card */}
       <section className="py-[clamp(2.5rem,4vw,4rem)]">
-        <div className="mx-auto w-[var(--container)]">
-          <motion.div {...appear(0.15)} className="rounded-[var(--radius-card)] bg-card p-[8px] sm:p-[12px] text-card-foreground">
+        <div className="mx-auto w-[var(--container)] px-4">
+          <motion.div {...appear(0.15)} className="rounded-[var(--radius-card)] bg-card p-[8px] sm:p-[12px] text-card-foreground border border-border shadow-xs">
             <div className="grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-12 items-center">
               <div data-wash-frame="" className="relative isolate aspect-[16/10] lg:aspect-auto lg:h-[420px] lg:col-span-7 overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-deep/30">
                 <Media
@@ -106,145 +79,59 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Approved Project Story Layouts */}
-      <section className="py-[var(--section-space)]">
-        <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-          <motion.p {...appear(0)} className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground whitespace-nowrap">
-            Project Showcase Framework
-          </motion.p>
-          <MakroTitle
-            text="Confirmed & Active Community Initiatives"
-            className="mt-5 max-w-[20em] text-center text-[length:var(--text-h1)] leading-[1.2] tracking-[var(--heading-tracking)]"
-          />
-          <motion.p {...appear(0.1)} className="mt-4 max-w-[32em] text-center text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-            Structural design modules ready for onboarding confirmed PMCG project stories and authentic photo updates.
-          </motion.p>
+      {/* CSI Photo Collections */}
+      <EditablePhotoCollections />
 
-          <div className="mt-[clamp(2.5rem,5vw,3.5rem)] grid w-full grid-cols-1 gap-[var(--gap)] md:grid-cols-2">
-            {projectFrameworks.map((item, idx) => (
-              <motion.article
-                key={idx}
-                {...appear(0.1 + idx * 0.1)}
-                className="flex flex-col justify-between rounded-[var(--radius-card)] bg-card p-[8px] text-card-foreground"
-              >
-                <div>
-                  <div className="relative isolate aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-deep/30">
-                    <MotionMedia
-                      src={item.photo}
-                      alt={item.photoAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover"
-                    />
-                  </div>
-                  <div className="px-[clamp(16px,2vw,24px)] pt-[clamp(20px,2.4vw,28px)] pb-[16px]">
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="rounded-full bg-secondary px-3 py-0.5 text-[length:var(--text-small)] font-medium text-secondary-foreground">
-                        {item.category}
-                      </span>
-                      <span className="text-[length:var(--text-small)] text-muted-foreground">
-                        {item.location}
-                      </span>
-                    </div>
-                    <h3 className="font-heading text-[length:calc(var(--text-h3)*0.95)] leading-[1.3] tracking-[var(--heading-tracking)] text-foreground mb-3">
-                      {item.title}
-                    </h3>
-                    <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.5] mb-5">
-                      {item.summary}
-                    </p>
-
-                    <div className="rounded-[var(--radius-image)] bg-background p-4 border border-border/50">
-                      <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-wider text-foreground mb-1">
-                        PMCG Support Scope:
-                      </p>
-                      <p className="text-[length:var(--text-small)] text-muted-foreground leading-[1.5]">
-                        {item.contribution}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-[clamp(16px,2vw,24px)] pb-[clamp(16px,2vw,24px)] pt-2">
-                  <a href="#partnership-enquiry" className="btn-secondary btn-sm w-full text-center justify-center">
-                    Inquire Regarding Initiative
-                  </a>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Community Partnership Guidelines */}
-      <section className="py-[var(--section-space)]">
-        <div className="mx-auto w-[var(--container)]">
-          <motion.div {...appear(0.1)} className="rounded-[var(--radius-card)] bg-card p-[clamp(1.5rem,4vw,3.5rem)] text-card-foreground">
-            <div className="max-w-3xl">
-              <span className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-4 inline-block font-medium">
-                Collaboration Principles
-              </span>
-              <h2 className="text-[length:var(--text-h2)] font-heading leading-[1.25] tracking-[var(--heading-tracking)] text-foreground mb-8">
-                Partnership & Community Sponsorship Engagement
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--gap)]">
-                <div className="rounded-[var(--radius-image)] bg-background p-6 border border-border/60">
-                  <h3 className="font-heading text-[length:var(--text-h3)] text-foreground mb-2">
-                    Health Awareness Collaboration
-                  </h3>
-                  <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.5]">
-                    We welcome inquiries from educational institutions, registered non-profits, and regional healthcare bodies seeking medical talk facilitators or CPR awareness workshops.
-                  </p>
-                </div>
-
-                <div className="rounded-[var(--radius-image)] bg-background p-6 border border-border/60">
-                  <h3 className="font-heading text-[length:var(--text-h3)] text-foreground mb-2">
-                    Transparent Evaluation Process
-                  </h3>
-                  <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.5]">
-                    Partnership inquiries invite organizations to discuss future initiatives. Submitting an inquiry starts an exploratory review and does not guarantee financial sponsorship.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Inquiry Form */}
-      <div id="partnership-enquiry" className="pt-4 pb-[var(--section-space)]">
+      {/* Community Partnership Form */}
+      <div id="contact" className="pt-12 pb-[var(--section-space)]">
         <ContactUnderlineForm
-          title="Community Partnership Inquiry"
+          title="Community & CSI Partnership Enquiries"
+          formTitle="Explore Community Collaboration"
           fields={[
             {
-              name: "organizationName",
-              label: "Organization / Institution Name",
+              name: "fullName",
+              label: "Representative / Contact Name",
               type: "text",
-              placeholder: "Name of school, NPO, or healthcare entity",
+              placeholder: "Your full name",
               required: true,
             },
             {
-              name: "contactPerson",
-              label: "Contact Person",
+              name: "organizationName",
+              label: "Organization / School / NGO Name",
               type: "text",
-              placeholder: "Full name",
+              placeholder: "Organization name",
               required: true,
             },
             {
               name: "email",
-              label: "Email Address",
+              label: "Contact Email Address",
               type: "email",
-              placeholder: "",
+              placeholder: GENERAL_CONTACT_EMAIL,
               required: true,
             },
             {
-              name: "proposalSummary",
-              label: "Proposed Community Initiative",
+              name: "phone",
+              label: "Contact Phone Number",
+              type: "tel",
+              placeholder: "011 365 1555",
+              required: true,
+            },
+            {
+              name: "message",
+              label: "Proposed Community Initiative / Partnership Details",
               type: "textarea",
-              placeholder: "Describe the initiative purpose, location, and how PMCG can assist...",
+              placeholder: "Describe the proposed community outreach, health literacy drive, or school CPR workshop...",
               required: true,
             },
           ]}
-          button={{ text: "Submit Partnership Proposal" }}
+          servicesLabel="Select CSI Initiative Focus"
+          services={[
+            "High School Emergency Response Workshops",
+            "Community CPR & First-Aid Training",
+            "Public Health & Cardiovascular Screening Drive",
+            "Blood Donation Support Campaign",
+          ]}
+          button={{ text: "Submit Community Proposal" }}
         />
       </div>
     </div>

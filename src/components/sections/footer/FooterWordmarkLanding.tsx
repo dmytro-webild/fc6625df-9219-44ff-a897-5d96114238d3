@@ -51,9 +51,10 @@ const defaultColumns: FooterColumn[] = [
   {
     title: "Contact & Legal",
     links: [
-      { text: "011 365 1555", href: "tel:+27113651555" },
-      { text: "info@casualtygroup.co.za", href: "mailto:info@casualtygroup.co.za" },
-      { text: "Our Hospital Units", href: "/units" },
+      { text: "Cordelia@casualtygroup.co.za", href: "mailto:Cordelia@casualtygroup.co.za" },
+      { text: "N17 Direct: ", href: "" },
+      { text: "Pretoria East Direct: ", href: "" },
+      { text: "Kroon Direct: ", href: "" },
     ],
   },
 ];
