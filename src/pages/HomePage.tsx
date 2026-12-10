@@ -821,7 +821,7 @@ export default function HomePage() {
             {
               title: "How do I contact PMCG administrative offices?",
               description:
-                "For administrative or non-emergency enquiries, call +27 11 365 1555 or email info@casualtygroup.co.za during office hours (Monday to Friday, 08:00 – 17:00).",
+                "For administrative or non-emergency enquiries, call 011 365 1555 or email Cordelia@casualtygroup.co.za during office hours (Monday to Friday, 08:00 – 17:00).",
             },
           ]}
         />
@@ -849,14 +849,14 @@ export default function HomePage() {
               name: "email",
               label: "Email address",
               type: "email",
-              placeholder: "info@casualtygroup.co.za",
+              placeholder: "Cordelia@casualtygroup.co.za",
               required: true,
             },
             {
               name: "phone",
               label: "Phone number",
               type: "tel",
-              placeholder: "+27 11 365 1555",
+              placeholder: "011 365 1555",
               required: false,
             },
             {
@@ -887,7 +887,7 @@ export default function HomePage() {
           }}
           successText="Thank you. Your inquiry has been submitted to PMCG administration."
           sendingText="Submitting inquiry..."
-          errorText="Error sending. Please try again or email info@casualtygroup.co.za."
+          errorText="Error sending. Please email Cordelia@casualtygroup.co.za directly."
         />
       </div>
     </>

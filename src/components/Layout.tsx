@@ -1,10 +1,11 @@
 import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
+import MobileActionBar from "@/components/ui/MobileActionBar";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground pb-14 md:pb-0" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarMenuPill
           brand="PMCG"
@@ -14,21 +15,29 @@ export default function Layout() {
               href: "/units"
             },
             {
+              name: "Locations & Access",
+              href: "/locations"
+            },
+            {
               name: "Governance",
               href: "/governance"
             },
             {
-              name: "Services",
-              href: "/governance"
+              name: "Education & Careers",
+              href: "/education"
             },
             {
-              name: "Contact",
-              href: "/units#contact"
+              name: "Employers & IOD",
+              href: "/employers"
+            },
+            {
+              name: "Community & CSI",
+              href: "/community"
             }
           ]}
           contact={{
-            text: "info@casualtygroup.co.za",
-            href: "mailto:info@casualtygroup.co.za"
+            text: "Cordelia@casualtygroup.co.za",
+            href: "mailto:Cordelia@casualtygroup.co.za"
           }}
         />
       </header>
@@ -48,8 +57,8 @@ export default function Layout() {
               href: "/governance"
             },
             {
-              text: "Services",
-              href: "/governance"
+              text: "Education & Careers",
+              href: "/education"
             },
             {
               text: "LinkedIn",
@@ -60,6 +69,7 @@ export default function Layout() {
           copyright="© 2026 Prime Medical Casualty Group. All rights reserved."
         />
       </footer>
+      <MobileActionBar />
     </div>
   );
 }
