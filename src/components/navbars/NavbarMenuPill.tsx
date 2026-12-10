@@ -24,9 +24,7 @@ const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 const defaultItems: NavItem[] = [
   { name: "Our Hospital Units", href: "/units" },
   { name: "Clinical Governance", href: "/governance" },
-  { name: "Education & Careers", href: "/education" },
-  { name: "Employers & IOD", href: "/employers" },
-  { name: "Contact PMCG", href: "#contact" },
+  { name: "Contact PMCG", href: "/units#contact" },
 ];
 
 const NavbarMenuPill = ({

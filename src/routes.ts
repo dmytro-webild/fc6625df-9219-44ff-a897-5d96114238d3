@@ -6,8 +6,10 @@ export interface Route {
 
 export const routes: Route[] = [
   { path: '/', label: 'Home', pageFile: 'HomePage' },
+  { path: '/locations', label: 'Locations & Access', pageFile: 'LocationsPage' },
   { path: '/units', label: 'Our Units', pageFile: 'UnitsPage' },
   { path: '/governance', label: 'Clinical Governance', pageFile: 'GovernancePage' },
   { path: '/education', label: 'Education & Careers', pageFile: 'EducationPage' },
   { path: '/employers', label: 'Employers & IOD', pageFile: 'EmployersPage' },
+  { path: '/community', label: 'Community & CSI', pageFile: 'CommunityPage' },
 ];
