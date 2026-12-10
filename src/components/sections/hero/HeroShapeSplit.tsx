@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { List } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
+import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Button = { text: string; href: string };
+
+type Kpi = { label: string; value: string; delta?: string; trend?: number[] };
 
 type HeroShapeSplitProps = {
   tag?: string;
@@ -18,145 +22,158 @@ type HeroShapeSplitProps = {
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  kpis?: Kpi[];
 };
 
-const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: number }) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const letters = Array.from(text);
+const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
+const calm = { duration: 1.4, ease: [0.22, 1, 0.36, 1] } as const;
+const BOARD_AT = 0.8;
+
+const SLOTS = [
+  { place: "left-[-1.5%] top-[10%]", depth: -140 },
+  { place: "right-[-1.5%] top-[34%]", depth: -70 },
+  { place: "left-[14%] bottom-[-5%] hidden sm:block", depth: -200 },
+];
+
+const Spark = ({ points }: { points: number[] }) => {
+  const min = Math.min(...points);
+  const span = Math.max(...points) - min || 1;
+  const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(1)} ${(28 - ((p - min) / span) * 24).toFixed(1)}`).join(" ");
   return (
-    <motion.a
-      href={href}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      animate={show ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: slow, ease, delay }}
-      className="btn-link group w-full max-w-[15.5rem] justify-between gap-[1rem] border-b border-foreground/25 py-[0.75rem] lg:w-[12.75rem] lg:py-[0.5rem]"
-    >
-      <div className="relative min-w-0 overflow-hidden">
-        <p className="sr-only">{text}</p>
-        <div aria-hidden="true" className="flex">
-          {letters.map((char, i) => (
-            <div
-              key={i}
-              style={{ transitionDelay: `${i * 0.015}s` }}
-              className="relative whitespace-pre transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-full motion-reduce:transition-none"
-            >
-              {char}
-              <div className="absolute left-0 top-full">{char}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem] shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
-        <path d="M2.5 9.5l7-7M3.5 2.5h6v6" stroke="currentColor" strokeWidth="1" />
-      </svg>
-    </motion.a>
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" className="h-[1.75rem] w-full overflow-visible">
+      <path d={`${d} L100 30 L0 30 Z`} className="fill-accent/40" />
+      <path d={d} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-foreground" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 };
 
+const KpiCard = ({ kpi, index, progress, delay }: { kpi: Kpi; index: number; progress: MotionValue<number>; delay: number }) => {
+  const reduce = useReducedMotion();
+  const slot = SLOTS[index];
+  const y = useTransform(progress, [0, 1], [0, reduce ? 0 : slot.depth]);
+  return (
+    <motion.div style={{ y }} className={cn("absolute z-10 w-[clamp(8.5rem,17vw,13.5rem)]", slot.place)}>
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 32, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ ...spring, delay }}
+        className="flex flex-col gap-[clamp(0.375rem,0.8vw,0.625rem)] rounded-[var(--radius-image)] bg-card/85 p-[clamp(0.75rem,1.2vw,1.125rem)] text-card-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-card/60 backdrop-blur-xl"
+      >
+        <p className="text-[length:var(--text-small)] leading-[1.3] text-muted-foreground [overflow-wrap:anywhere]">{kpi.label}</p>
+        <div className="flex flex-wrap items-center gap-x-[0.5rem] gap-y-[0.25rem]">
+          <p className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:clamp(1.25rem,2.4vw,2rem)] leading-[1.1] tracking-[var(--heading-tracking)]">{kpi.value}</p>
+          {kpi.delta && <p className="shrink-0 rounded-full bg-accent px-[0.5rem] py-[0.0625rem] text-[length:0.75rem] leading-[1.5] text-accent-foreground">{kpi.delta}</p>}
+        </div>
+        {kpi.trend && kpi.trend.length > 1 && <Spark points={kpi.trend} />}
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const defaultKpis: Kpi[] = [
+  { label: "Emergency Facilities", value: "3 Hospitals", delta: "24/7 Care" },
+  { label: "Clinical Governance", value: "100%", delta: "Audited" },
+  { label: "Education & CPD", value: "Accredited", delta: "CME Lectures" },
+];
+
 const HeroShapeSplit = ({
-  tag = "00 / Intro",
-  title = "Brands people remember.",
-  description = "Identity, websites and digital products for founders with something to say.",
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton = { text: "See our work", href: "#gallery" },
-  scrollLabel = "Scroll to discover",
+  tag = "01 / PMCG Medical Group",
+  title = "Care when it matters most.",
+  description = "Emergency care, clinical leadership and learning, centred on people. Serving Netcare N17, Netcare Pretoria East, and Netcare Kroon Hospital.",
+  primaryButton = { text: "Find Emergency Unit", href: "/units" },
+  secondaryButton = { text: "Hospital & Partner Enquiries", href: "#contact" },
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
+  imageAlt = "Netcare Pretoria East Hospital Casualty Unit",
+  kpis = defaultKpis,
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroShapeSplitProps) => {
   const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  const [go, setGo] = useState(introDelay <= 0);
-  const tagChars = Array.from(tag);
-  const words = title.trim().split(/\s+/).filter(Boolean);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.6 });
+  const imageY = useTransform(progress, [0, 1], ["0%", reduce ? "0%" : "5%"]);
 
-  useEffect(() => {
-    if (go) return;
-    const start = () => setGo(true);
-    const fallback = window.setTimeout(start, (introDelay + 1.5) * 1000);
-    window.addEventListener("kit:intro", start);
-    return () => {
-      window.clearTimeout(fallback);
-      window.removeEventListener("kit:intro", start);
-    };
-  }, [go, introDelay]);
+  const appear = (y: number, delay: number) =>
+    reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
 
   return (
     <section
-      aria-label={ariaLabel ?? "Intro"}
-      className={cn("relative overflow-x-clip text-foreground", className)}
+      ref={sectionRef}
+      data-scene
+      aria-label={ariaLabel ?? "Hero"}
+      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
     >
-      <div className="relative min-h-svh overflow-hidden">
-        <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
-            <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-              <p className="sr-only">{tag}</p>
-              <div aria-hidden="true" className="flex whitespace-nowrap">
-                {tagChars.map((char, i) => (
-                  <motion.div
-                    key={i}
-                    initial={reduce ? false : { opacity: 0 }}
-                    animate={go ? { opacity: 1 } : undefined}
-                    transition={{ duration: 0.01, delay: i * 0.02 }}
-                    className="whitespace-pre"
-                  >
-                    {char}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        {tag && (
+          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground">
+            <List aria-hidden="true" className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
+            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+          </motion.div>
+        )}
 
-            <h1
-              aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
-            >
-              {words.map((word, i) => (
-                <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={go ? { y: "0%" } : undefined}
-                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h1>
+        <MakroTitle
+          tag="h1"
+          text={title}
+          immediate
+          byLine
+          delay={introDelay + 0.12}
+          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[14em] text-[length:var(--text-display)] leading-[1.2] tracking-[var(--heading-tracking)]"
+        />
 
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={go ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
-              >
-                {description}
-              </motion.p>
+        {description && (
+          <motion.p {...appear(48, 0.45)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[36rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
+            {description}
+          </motion.p>
+        )}
+
+        {(primaryButton || secondaryButton) && (
+          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
+            {primaryButton && (
+              <a href={primaryButton.href} className="btn-primary btn-lg">
+                {primaryButton.text}
+              </a>
             )}
-
-            {(primaryButton || secondaryButton) && (
-              <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
-                {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
-                {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
-              </div>
+            {secondaryButton && (
+              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
+                {secondaryButton.text}
+              </a>
             )}
-          </div>
+          </motion.div>
+        )}
+      </div>
 
-          {scrollLabel && (
-            <motion.div
-              initial={reduce ? false : { opacity: 0 }}
-              animate={go ? { opacity: 1 } : undefined}
-              transition={{ duration: slow, ease, delay: 0.5 }}
-              className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
-            >
-              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
-                <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />
-              </svg>
-              <p className="whitespace-nowrap">{scrollLabel}</p>
-            </motion.div>
-          )}
-        </div>
+      <div className="relative mx-auto mt-[clamp(3rem,6vw,5.5rem)] w-[var(--container)]">
+        <motion.div
+          data-hero-board
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.01, delay: introDelay + BOARD_AT }}
+          className="rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)]"
+        >
+          <motion.div
+            initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
+            animate={{ opacity: 1, clipPath: "" }}
+            transition={{ ...calm, delay: introDelay + BOARD_AT }}
+            className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
+          >
+            <MotionMedia
+              src={imageSrc}
+              alt={imageAlt}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              style={{ y: imageY, scale: 1.12 }}
+              className="size-full object-cover"
+            />
+          </motion.div>
+        </motion.div>
+        {kpis.slice(0, 3).map((kpi, i) => (
+          <KpiCard key={`${i}-${kpi.label}`} kpi={kpi} index={i} progress={progress} delay={introDelay + BOARD_AT + 0.4 + i * 0.12} />
+        ))}
       </div>
     </section>
   );

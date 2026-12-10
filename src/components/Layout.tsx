@@ -41,15 +41,23 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer" className="relative z-[45]">
         <FooterWordmarkLanding
-          brand="Prime Medical Casualty Group"
+          brand="PMCG"
           links={[
             {
-              text: "Privacy & POPIA Notice",
-              href: "#"
+              text: "Our Hospital Units",
+              href: "/units"
             },
             {
-              text: "Terms & Conditions",
-              href: "#"
+              text: "Clinical Governance",
+              href: "/governance"
+            },
+            {
+              text: "Education & Careers",
+              href: "/education"
+            },
+            {
+              text: "Employers & IOD",
+              href: "/employers"
             },
             {
               text: "LinkedIn",

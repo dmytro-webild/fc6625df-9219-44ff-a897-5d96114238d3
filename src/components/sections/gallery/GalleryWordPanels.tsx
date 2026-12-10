@@ -1,187 +1,160 @@
-import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import ImageScrollParallax from "@/components/animation/ImageScrollParallax";
-import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
+import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
+import MakroTitle from "@/components/kit/MakroTitle";
+import MakroNotchArrow from "@/components/kit/MakroNotchArrow";
+import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Work = { title: string; category: string; description?: string; imageSrc: string; imageAlt?: string };
+type PanelItem = {
+  title: string;
+  category?: string;
+  tag?: string;
+  date?: string;
+  description?: string;
+  href?: string;
+  imageSrc: string;
+  imageAlt?: string;
+};
 
 type GalleryWordPanelsProps = {
   label?: string;
+  tag?: string;
   title?: string;
-  items?: Work[];
+  description?: string;
+  items?: PanelItem[];
+  linkLabel?: string;
   ariaLabel?: string;
   className?: string;
 };
 
-const px = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 1, delay });
 
-const DEFAULT_ITEMS: Work[] = [
-  { title: "Halden", category: "Digital product", description: "A banking app for freelancers, built around one clear number. Positioning, interface and launch site.", imageSrc: px(3861969), imageAlt: "Laptop showing a dashboard" },
-  { title: "Fjord", category: "Culture and fashion", description: "An editorial voice for an independent label. Art direction, type and a responsive shop.", imageSrc: px(1181467), imageAlt: "Working at a laptop" },
-  { title: "Marlo", category: "Brand identity", description: "A new name and mark for a coffee roaster with three cafes. Identity, packaging and signage.", imageSrc: px(6476589), imageAlt: "Brand identity sketches" },
-  { title: "Vinter", category: "Architecture", description: "Letting a small practice speak through space and light. Visual direction and a project-led site.", imageSrc: px(1029757), imageAlt: "Bright office interior" },
-];
-
-const COPIES = 4;
-
-function Header({ label, title, kit, reduce }: { label: string; title: string; kit: KitMotion; reduce: boolean | null }) {
-  const words = title.trim().split(/\s+/).filter(Boolean);
-  const steps = Math.max(1, label.length);
-  const typed = steps * 0.02;
+const WorkLi = ({ index, reduce, children }: { index: number; reduce: boolean; children: (go: boolean) => ReactNode }) => {
+  const ref = useRef<HTMLLIElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
+  const ready = useImageReady(ref, inView);
+  const go = inView && ready;
   return (
-    <div className="flex flex-col gap-[1.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
-      <div className="flex min-w-0 flex-col gap-[1.75rem] lg:gap-[2.5rem]">
-        {label && (
-          <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-            {label && (
-              <motion.p
-                initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true }}
-                transition={{ duration: typed, ease: (t: number) => Math.floor(t * steps) / steps }}
-                className="whitespace-nowrap text-foreground"
-              >
-                {label}
-              </motion.p>
-            )}
-          </div>
-        )}
-        {words.length > 0 && (
-          <h2 aria-label={title} className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em]">
-            {words.map((word, i) => (
-              <div key={i} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
-                <motion.div
-                  initial={reduce ? false : { y: "110%" }}
-                  whileInView={{ y: "0%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: typed * 0.5 + i * 0.04 }}
-                >
-                  {word}
-                </motion.div>
-              </div>
-            ))}
-          </h2>
-        )}
-      </div>
-    </div>
+    <motion.li
+      ref={ref}
+      initial={reduce ? false : { opacity: 0, y: 66, rotateX: 8 }}
+      animate={go ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
+      transition={spring((index % 3) * 0.1)}
+      style={{ transformOrigin: "50% 100%" }}
+      className="flex min-w-0"
+    >
+      {children(go)}
+    </motion.li>
   );
-}
+};
 
-function Panel({ item, index, total, x, kit, reduce }: { item: Work; index: number; total: number; x: MotionValue<number>; kit: KitMotion; reduce: boolean | null }) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const geo = useRef({ base: 0, width: 1, view: 1 });
-  const red = index % 2 === 1;
-  const dir = index % 2 === 0 ? 1 : -1;
-
-  useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const measure = () => {
-      const rect = row.getBoundingClientRect();
-      geo.current = { base: rect.left - x.get(), width: rect.width || 1, view: window.innerWidth || 1 };
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, [x]);
-
-  const offset = (v: number) => {
-    const { base, width, view } = geo.current;
-    return base + v + width / 2 - view / 2;
-  };
-  const wordX = useTransform(x, (v) => -offset(v) * 0.4 * dir);
-  const wordOpacity = useTransform(x, (v) => 0.15 + 0.85 * Math.max(0, 1 - Math.abs(offset(v)) / (geo.current.view * 0.5)));
-
-  const number = String(index + 1).padStart(2, "0");
-  const count = String(total).padStart(2, "0");
-
-  return (
-    <article className="h-[max(20rem,calc(100svh-30rem))] w-[100vw] px-[var(--gutter)] lg:h-[max(24rem,calc(100svh-18rem))]">
-      <div
-        className={cn(
-          "grid size-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-[var(--gutter)]",
-          red ? "border border-accent bg-[var(--accent-glass)] text-accent-foreground backdrop-blur-[10px] lg:backdrop-blur-[16px]" : "kit-glass",
-        )}
-      >
-        <div className="flex items-start justify-between gap-6 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-          <p className="min-w-0 truncate">
-            {number} / {item.category}
-          </p>
-          <p className="whitespace-nowrap">
-            {number} / {count}
-          </p>
-        </div>
-
-        <div
-          ref={rowRef}
-          aria-hidden="true"
-          className="relative flex items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
-        >
-          <motion.div
-            style={reduce ? undefined : { x: wordX, opacity: wordOpacity }}
-            className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-[0.22em] whitespace-nowrap text-[length:min(clamp(4.5rem,16vw,16rem),24svh)] leading-none tracking-[-0.065em] will-change-transform"
-          >
-            {Array.from({ length: COPIES }, (_, i) => (
-              <div key={i} className="flex items-center gap-[0.22em]">
-                <p>{item.title}</p>
-                <div className="size-[0.13em] rounded-full bg-current" />
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        <div className="relative z-10 flex items-end justify-between gap-[var(--gap)]">
-          <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.2 }} className="w-[clamp(8.5rem,17vw,16rem)] shrink-0">
-            <motion.div
-              variants={reduce ? undefined : { hidden: { clipPath: "inset(100% 0 0 0)" }, shown: { clipPath: "inset(0% 0 0 0)" } }}
-              transition={{ duration: kit.slow, ease: kit.ease }}
-            >
-              <motion.div variants={reduce ? undefined : { hidden: { scale: 1.08 }, shown: { scale: 1 } }} transition={{ duration: kit.slow, ease: kit.ease }}>
-                <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.1} className="rounded-none" />
-              </motion.div>
-            </motion.div>
-          </motion.div>
-          {item.description && (
-            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] leading-[1.5] opacity-80 lg:text-[length:var(--text-body)]">{item.description}</p>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export default function GalleryWordPanels({
-  label = "04 / Selected work",
-  title = "Ideas out in the world.",
-  items = DEFAULT_ITEMS,
+const GalleryWordPanels = ({
+  label,
+  tag,
+  title = "Our 24/7 Casualty & Emergency Units",
+  description,
+  items = [],
+  linkLabel = "Explore Unit Details",
   ariaLabel,
   className,
-}: GalleryWordPanelsProps) {
+}: GalleryWordPanelsProps) => {
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const x = useMotionValue(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  usePreloadImages(sectionRef);
+  const displayTag = tag ?? label;
+  const count = items.length;
+  const cols = count === 1 ? "lg:max-w-[40rem] lg:mx-auto" : count === 2 || count === 4 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3";
 
   return (
-    <section aria-label={ariaLabel ?? "Selected work"} className={cn("relative overflow-x-clip text-foreground", className)}>
-      <HorizontalScrollSection
-        compact
-        progress={false}
-        x={x}
-        header={<Header label={label} title={title} kit={kit} reduce={reduce} />}
-        headerClassName="w-[var(--container)] max-w-none px-0"
-        trackClassName="gap-0 px-0 md:gap-0"
-        className="py-0"
-      >
-        {items.map((item, index) => (
-          <Panel key={index} item={item} index={index} total={items.length} x={x} kit={kit} reduce={reduce} />
-        ))}
-      </HorizontalScrollSection>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} data-gallery className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto w-[var(--container)]">
+        <div className="mx-auto flex max-w-[44rem] flex-col items-center gap-5 text-center">
+          {displayTag && (
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={spring()}
+              className="rounded-full bg-secondary px-4 py-1 text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground tracking-[var(--label-tracking)]"
+            >
+              {displayTag}
+            </motion.p>
+          )}
+          <MakroTitle
+            text={title}
+            className="text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
+          />
+          {description && (
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 72 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={spring()}
+              className="max-w-[30rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground"
+            >
+              {description}
+            </motion.p>
+          )}
+        </div>
+        <div className="mt-[clamp(2.5rem,5vw,3.5rem)]">
+          <ul className={cn("grid grid-cols-1 gap-[clamp(0.5rem,1.4vw,1rem)] [perspective:1200px]", cols)}>
+            {items.map((work, index) => {
+              const itemTag = work.category ?? work.tag;
+              const body = (go: boolean) => (
+                <>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)]">
+                    <MotionMedia
+                      src={work.imageSrc}
+                      alt={work.imageAlt ?? work.title}
+                      loading="lazy"
+                      decoding="async"
+                      initial={reduce ? false : { scale: 1.18 }}
+                      animate={go ? { scale: 1 } : undefined}
+                      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.1 }}
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col px-[clamp(0.75rem,1.4vw,1rem)] pb-[clamp(0.75rem,1.4vw,1rem)] pt-[clamp(1.25rem,2vw,1.5rem)]">
+                    {(itemTag || work.date) && (
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        {itemTag && <p className="min-w-0 rounded-full bg-background px-4 py-1 text-[length:var(--text-small)] leading-[1.5] [overflow-wrap:anywhere]">{itemTag}</p>}
+                        {work.date && <p className="whitespace-nowrap text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{work.date}</p>}
+                      </div>
+                    )}
+                    <h3 className="mt-4 text-pretty text-[length:calc(var(--text-h3)*0.85)] leading-[1.3] tracking-[-0.02em] [overflow-wrap:anywhere]">
+                      {work.title}
+                    </h3>
+                    {work.description && <p className="mt-3 text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{work.description}</p>}
+                    {work.href && (
+                      <p className="mt-auto pr-[60px] pt-8 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground transition-colors duration-500 group-hover:text-card-foreground">{linkLabel}</p>
+                    )}
+                  </div>
+                  {work.href && <MakroNotchArrow />}
+                </>
+              );
+              return (
+                <WorkLi key={`${index}-${work.title}`} index={index} reduce={!!reduce}>
+                  {(go) =>
+                    work.href ? (
+                      <a href={work.href} className="group relative flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">
+                        {body(go)}
+                      </a>
+                    ) : (
+                      <div className="flex w-full flex-col rounded-[var(--radius-card)] bg-card p-2 text-card-foreground">{body(go)}</div>
+                    )
+                  }
+                </WorkLi>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
     </section>
   );
-}
+};
+
+export default GalleryWordPanels;
