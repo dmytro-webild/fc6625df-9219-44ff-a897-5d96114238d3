@@ -12,4 +12,7 @@ export const routes: Route[] = [
   { path: '/education', label: 'Education & Careers', pageFile: 'EducationPage' },
   { path: '/employers', label: 'Employers & IOD', pageFile: 'EmployersPage' },
   { path: '/community', label: 'Community & CSI', pageFile: 'CommunityPage' },
+  { path: '/privacy', label: 'Privacy & POPIA', pageFile: 'PrivacyPage' },
+  { path: '/terms', label: 'Terms of Service', pageFile: 'TermsPage' },
+  { path: '/cookies', label: 'Cookie Policy', pageFile: 'CookiesPage' },
 ];
