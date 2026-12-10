@@ -8,8 +8,66 @@ import TestimonialPortraitQuote from "@/components/sections/testimonial/Testimon
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
-import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
+import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
+import CardWheelSlider from "@/components/animation/CardWheelSlider";
+import GlobeLocation from "@/components/showcase/GlobeLocation";
 import PmcgArcs from "@/components/models/PmcgArcs";
+import ButtonExpand from "@/components/buttons/ButtonExpand";
+
+const globeLocations = [
+  {
+    lat: -26.2572,
+    lng: 28.4385,
+    label: "Springs, East Rand, Gauteng",
+    title: "Netcare N17 Hospital",
+    lines: [
+      "Tonk Meter Road, Selection Park",
+      "Springs, 1559",
+      "Casualty Line: 011 365 1555",
+    ],
+    rows: [
+      { label: "Hours", value: "24/7 / 365 Days" },
+      { label: "Email", value: "Cordelia@casualtygroup.co.za" },
+      { label: "Access", value: "Main Emergency Entrance" },
+    ],
+    href: "https://www.google.com/maps/search/?api=1&query=Netcare+N17+Hospital+Springs",
+  },
+  {
+    lat: -25.7865,
+    lng: 28.3183,
+    label: "Moreletapark, Pretoria, Gauteng",
+    title: "Netcare Pretoria East Hospital",
+    lines: [
+      "Corner Garsfontein Road & Netcare Street",
+      "Moreletapark, Pretoria, 0081",
+      "Casualty Line: ",
+    ],
+    rows: [
+      { label: "Hours", value: "24/7 / 365 Days" },
+      { label: "Email", value: "Cordelia@casualtygroup.co.za" },
+      { label: "Access", value: "Emergency Triage Entrance" },
+    ],
+    href: "https://www.google.com/maps/search/?api=1&query=Netcare+Pretoria+East+Hospital",
+  },
+  {
+    lat: -27.6521,
+    lng: 27.2341,
+    label: "Kroonstad, Free State",
+    title: "Netcare Kroon Hospital",
+    lines: [
+      "Du Plessis Street",
+      "Kroonstad, Free State, 9499",
+      "Hospital Main Line: 056 215 1881",
+    ],
+    rows: [
+      { label: "Hours", value: "24/7 / 365 Days" },
+      { label: "Email", value: "Cordelia@casualtygroup.co.za" },
+      { label: "Access", value: "Casualty Department Entrance" },
+    ],
+    href: "https://www.google.com/maps/search/?api=1&query=Netcare+Kroon+Hospital+Kroonstad",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -36,7 +94,7 @@ export default function HomePage() {
         }}
       />
 
-      <LoaderWordmarkHandoff brand="Prime Medical Casualty Group" />
+      <NameWipeLoader name="Prime Medical Casualty Group" />
 
       {/* 01. Hero Section */}
       <div
@@ -259,14 +317,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03. Three Location Cards (Equal Prominence) */}
+      {/* 03. Gallery Section (Word Panels + Liquid Glass Carousel + Card Wheel Slider) */}
       <div
         id="gallery"
         data-webild-section="GalleryWordPanels"
         data-webild-section-id="GalleryWordPanels-1"
         data-section="gallery"
         data-model='[{"x": 0.3, "y": 0, "ry": 90, "scale": 0.85}]'
-        className="relative z-[45]"
+        className="relative z-[45] space-y-16 py-12"
         data-scene
       >
         <GalleryWordPanels
@@ -306,6 +364,40 @@ export default function HomePage() {
             },
           ]}
         />
+
+        {/* Liquid Glass Carousel Showcase */}
+        <div className="w-[var(--container)] mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#028FCF]">
+              Interactive Lens Inspection
+            </span>
+            <h3 className="text-2xl md:text-3xl font-heading text-[#102C3A] mt-2">
+              Liquid Glass Facility Showcase
+            </h3>
+            <p className="text-xs text-muted-foreground mt-2">
+              Drag to refract through our liquid glass optic lens across Netcare N17, Pretoria East, and Kroon Hospital facilities.
+            </p>
+          </div>
+          <div className="rounded-[var(--radius-card)] overflow-hidden border border-border shadow-md h-[70svh] min-h-[450px]">
+            <LiquidGlassCarousel />
+          </div>
+        </div>
+
+        {/* Card Wheel Slider Showcase */}
+        <div className="w-[var(--container)] mx-auto px-4 pt-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#DF007F]">
+              3D Rotating Arc Explorer
+            </span>
+            <h3 className="text-2xl md:text-3xl font-heading text-[#102C3A] mt-2">
+              Rotating Card Wheel Gallery
+            </h3>
+            <p className="text-xs text-muted-foreground mt-2">
+              Drag or use controls to ride around our interactive 3D card wheel exploring our casualty units, medical team, and CME programs.
+            </p>
+          </div>
+          <CardWheelSlider />
+        </div>
       </div>
 
       {/* 04. Service Bento Grid */}
@@ -536,9 +628,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center justify-between pt-4 border-t border-border">
                 <span className="font-mono text-xs text-muted-foreground">Category 1 CPD Points Issued</span>
-                <a href="/education" className="btn-primary btn-sm">
-                  Register for CME &rarr;
-                </a>
+                <ButtonExpand text="Register for CME" href="/education" />
               </div>
             </div>
 
@@ -827,7 +917,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Contact Form */}
+      {/* Contact Section (Globe Location + Form) */}
       <div
         id="contact"
         data-webild-section="ContactUnderlineForm"
@@ -835,6 +925,26 @@ export default function HomePage() {
         data-section="contact"
         className="relative z-[45]"
       >
+        {/* Globe Location Pin Explorer */}
+        <div className="py-8 bg-background">
+          <div className="text-center max-w-2xl mx-auto mb-6 px-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#028FCF]">
+              Hospital Unit Locations Map
+            </span>
+            <h2 className="text-[length:var(--text-h2)] font-heading text-[#102C3A] mt-2">
+              Interactive Hospital Map & Directions
+            </h2>
+            <p className="text-xs text-muted-foreground mt-2">
+              Select a PMCG unit below to rotate the 3D globe directly to its hospital pin for directions and contact details.
+            </p>
+          </div>
+          <GlobeLocation
+            locations={globeLocations}
+            linkLabel="Get Directions to Unit"
+            ariaLabel="PMCG Casualty Unit Locations Map"
+          />
+        </div>
+
         <ContactUnderlineForm
           title="Contact PMCG Administration"
           fields={[
