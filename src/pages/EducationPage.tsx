@@ -40,8 +40,35 @@ export default function EducationPage() {
         </p>
       </section>
 
+      {/* Featured Lecture Hero Banner (Attached Image 1) */}
+      <section className="w-[var(--container)] mx-auto px-4 py-12">
+        <div className="border border-border bg-card rounded-[var(--radius-card)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center shadow-md">
+          <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[400px] overflow-hidden">
+            <img
+              src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg"
+              alt="PMCG Emergency Physician Presenting CME Clinical Lecture"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-5 p-8 flex flex-col justify-center">
+            <span className="inline-block px-3 py-1 bg-[#F29B01]/10 text-[#F29B01] font-mono text-xs uppercase tracking-wider mb-3 rounded-full w-fit">
+              Featured CME Lecture Series
+            </span>
+            <h2 className="text-2xl font-bold text-[#102C3A] mb-3">
+              Evidence-Based Emergency Medicine Seminars
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed mb-6">
+              Our clinical directors and specialist guest speakers deliver accredited lectures designed to equip emergency physicians, registrars, and practitioners with cutting-edge emergency care protocols.
+            </p>
+            <a href="#contact" className="btn-primary btn-sm self-start">
+              Register for Next Session &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* CME Lectures & Workshops */}
-      <section className="w-[var(--container)] mx-auto px-4 py-16">
+      <section className="w-[var(--container)] mx-auto px-4 py-12">
         <div className="flex flex-col md:flex-row items-start justify-between mb-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-[#F29B01] mb-2">
@@ -58,9 +85,9 @@ export default function EducationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {lectures.map((lec, i) => (
-            <div key={i} className="border border-border p-6 bg-card flex flex-col justify-between hover:border-[#F29B01] transition-all">
+            <div key={i} className="border border-border p-6 bg-card rounded-[var(--radius-card)] flex flex-col justify-between hover:border-[#F29B01] transition-all">
               <div>
-                <span className="inline-block px-3 py-1 bg-[#F29B01]/10 text-[#F29B01] font-mono text-[0.65rem] uppercase tracking-wider mb-3">
+                <span className="inline-block px-3 py-1 bg-[#F29B01]/10 text-[#F29B01] font-mono text-[0.65rem] uppercase tracking-wider mb-3 rounded-full">
                   {lec.accreditation}
                 </span>
                 <h3 className="text-xl font-semibold text-[#102C3A] mb-2">
@@ -101,7 +128,7 @@ export default function EducationPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-background p-6 border border-border">
+              <div className="bg-background p-6 border border-border rounded-[var(--radius-card)]">
                 <h3 className="font-semibold text-lg text-[#102C3A] mb-2">Full-Time Medical Officers</h3>
                 <p className="text-xs text-muted-foreground mb-4">
                   Competitive remuneration, structured shift rosters, full M&M audit participation, and sponsored CPD event access.
@@ -109,7 +136,7 @@ export default function EducationPage() {
                 <span className="font-mono text-xs text-[#028FCF]">Requirements: MBChB + HPCSA + ACLS/ATLS</span>
               </div>
 
-              <div className="bg-background p-6 border border-border">
+              <div className="bg-background p-6 border border-border rounded-[var(--radius-card)]">
                 <h3 className="font-semibold text-lg text-[#102C3A] mb-2">Sessional Emergency Physicians</h3>
                 <p className="text-xs text-muted-foreground mb-4">
                   Flexible shift scheduling for general practitioners seeking acute casualty experience and ongoing peer clinical support.
