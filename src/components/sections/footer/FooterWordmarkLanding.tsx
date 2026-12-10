@@ -30,6 +30,9 @@ const defaultColumns: FooterColumn[] = [
       { text: "Netcare N17 Hospital (Springs)", href: "/units#n17" },
       { text: "Netcare Pretoria East Hospital", href: "/units#pretoria-east" },
       { text: "Netcare Kroon Hospital (Kroonstad)", href: "/units#kroonstad" },
+      { text: "N17 Direct: 011 365 1555", href: "tel:+27113651555" },
+      { text: "Pretoria East Direct", href: "/units#pretoria-east" },
+      { text: "Kroon Direct", href: "/units#kroonstad" },
     ],
   },
   {
@@ -52,9 +55,9 @@ const defaultColumns: FooterColumn[] = [
     title: "Contact & Legal",
     links: [
       { text: "Cordelia@casualtygroup.co.za", href: "mailto:Cordelia@casualtygroup.co.za" },
-      { text: "N17 Direct: ", href: "" },
-      { text: "Pretoria East Direct: ", href: "" },
-      { text: "Kroon Direct: ", href: "" },
+      { text: "Privacy & POPIA Notice", href: "/privacy" },
+      { text: "Terms of Service", href: "/terms" },
+      { text: "Cookie & Storage Policy", href: "/cookies" },
     ],
   },
 ];
