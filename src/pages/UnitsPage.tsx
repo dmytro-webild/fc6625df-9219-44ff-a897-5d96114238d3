@@ -25,7 +25,7 @@ export default function UnitsPage() {
       name: "Netcare Pretoria East Hospital",
       location: "Pretoria, Gauteng",
       address: "Cnr Garsfontein Rd & Netcare Rd, Moreleta Park, Pretoria, 0044",
-      phone: "",
+      phone: "+27 11 365 1555",
       emergencyHours: "24 Hours / 365 Days",
       image:
         "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
@@ -43,7 +43,7 @@ export default function UnitsPage() {
       name: "Netcare Kroon Hospital",
       location: "Kroonstad, Free State",
       address: "1 Du Plessis Street, Kroonstad, 9499",
-      phone: "",
+      phone: "+27 11 365 1555",
       emergencyHours: "24 Hours / 365 Days",
       image:
         "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928134650-59ad6ns1.jpg",

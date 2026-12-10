@@ -1,197 +1,262 @@
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
+import Media from "@/components/kit/Media";
 
 export default function GovernancePage() {
   return (
     <div className="pt-24 pb-16 bg-background text-foreground">
       {/* Header Banner */}
       <section className="w-[var(--container)] mx-auto px-4 py-12 border-b border-border">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#028FCF] mb-3">
+        <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
           Clinical Governance & Hospital Leadership
         </p>
-        <h1 className="text-[length:var(--text-h1)] font-heading leading-none text-[#102C3A]">
+        <h1 className="text-[length:var(--text-h1)] font-heading leading-[1.2] tracking-[var(--heading-tracking)] text-foreground">
           Emergency Department Partnership & Governance
         </h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground text-base">
-          PMCG partners with hospital leadership to deliver complete clinical oversight, 24/7 doctor staffing, continuous Morbidity & Mortality audits, and patient safety metrics.
+        <p className="mt-4 max-w-2xl text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
+          PMCG partners with hospital leadership to deliver complete clinical oversight, 24/7 doctor staffing, continuous Morbidity & Mortality audits, and patient safety metrics across Netcare N17, Netcare Pretoria East, and Netcare Kroon Hospital.
         </p>
       </section>
 
-      {/* Featured Clinical Leadership Team Banner (Attached Image 2) */}
-      <section className="w-[var(--container)] mx-auto px-4 py-12">
-        <div className="border border-border bg-card rounded-[var(--radius-card)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center shadow-md">
-          <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[380px] overflow-hidden">
-            <img
-              src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg"
-              alt="Prime Medical Casualty Group Multidisciplinary Staff and Leadership"
-              className="w-full h-full object-cover"
-            />
+      {/* "Learning from practice. Improving together." Section (M&M Process & Approved Training Photos) */}
+      <section className="w-[var(--container)] mx-auto px-4 py-[var(--section-space)]">
+        <div className="border border-border bg-card rounded-[var(--radius-card)] text-card-foreground overflow-hidden mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
+            <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden bg-muted">
+              <Media
+                src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg"
+                alt="Prime Medical Casualty Group Multidisciplinary Staff and Clinical Leadership in Training Session"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
+              <span className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
+                Monthly M&M Audit Process
+              </span>
+              <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-4">
+                Learning from practice. Improving together.
+              </h2>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-6">
+                Every casualty unit managed by PMCG holds structured monthly Morbidity & Mortality (M&M) meetings. Led by our clinical directors, emergency doctors and nursing leads analyze complex cases, diagnostic decisions, and resuscitation pathways in a non-punitive, reflective environment to drive continuous quality improvement.
+              </p>
+              
+              {/* Privacy Safeguard Highlight */}
+              <div className="bg-background p-4 border border-border rounded-[var(--radius-image)] mb-6">
+                <div className="flex items-center gap-2 mb-1 text-foreground font-heading text-[length:var(--text-small)] font-semibold uppercase tracking-wider">
+                  <svg className="w-4 h-4 fill-accent" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v4a1 1 0 102 0V7z" clipRule="evenodd" />
+                  </svg>
+                  Patient Privacy & Data Protection
+                </div>
+                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">
+                  All M&M case reviews are strictly de-identified. In accordance with HPCSA guidelines and POPIA compliance, no sensitive patient data, individual patient identity, or internal confidential minutes are exposed or made public.
+                </p>
+              </div>
+
+              <a href="#governance-pillars" className="btn-primary btn-sm self-start">
+                Discuss Hospital Management &rarr;
+              </a>
+            </div>
           </div>
-          <div className="lg:col-span-5 p-8 flex flex-col justify-center">
-            <span className="inline-block px-3 py-1 bg-[#028FCF]/10 text-[#028FCF] font-mono text-xs uppercase tracking-wider mb-3 rounded-full w-fit">
-              Peer-Led Quality Oversight
+        </div>
+
+        {/* Detailed M&M Meeting Workflow Steps */}
+        <div id="governance-pillars" className="grid grid-cols-1 md:grid-cols-3 gap-[var(--gap)]">
+          <div className="border border-border p-[clamp(1.25rem,2vw,1.5rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+            <span className="rounded-full bg-secondary px-3 py-0.5 text-[length:var(--text-small)] text-secondary-foreground inline-block mb-2">
+              Step 01 / Case Selection & Anonymization
             </span>
-            <h2 className="text-2xl font-bold text-[#102C3A] mb-3">
-              Multidisciplinary Auditing & Protocol Excellence
-            </h2>
-            <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-              Our doctors, clinical coordinators, and nursing managers collaborate closely to establish transparent patient safety protocols and benchmark emergency clinical outcomes.
+            <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mt-2 mb-2">
+              Objective Clinical Review
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+              Cases involving high acuity, complex resuscitation, or diagnostic ambiguity are compiled and anonymized by clinical leads to ensure focus remains purely on medical protocols.
             </p>
-            <a href="#contact" className="btn-primary btn-sm self-start">
-              Discuss Hospital Management &rarr;
-            </a>
+          </div>
+
+          <div className="border border-border p-[clamp(1.25rem,2vw,1.5rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+            <span className="rounded-full bg-secondary px-3 py-0.5 text-[length:var(--text-small)] text-secondary-foreground inline-block mb-2">
+              Step 02 / Multidisciplinary Dialogue
+            </span>
+            <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mt-2 mb-2">
+              Peer Discussion & Reflection
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+              Physicians, registrars, and nursing managers review clinical timelines together, benchmarking decisions against international trauma and emergency medicine guidelines.
+            </p>
+          </div>
+
+          <div className="border border-border p-[clamp(1.25rem,2vw,1.5rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+            <span className="rounded-full bg-secondary px-3 py-0.5 text-[length:var(--text-small)] text-secondary-foreground inline-block mb-2">
+              Step 03 / Protocol Refinement
+            </span>
+            <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mt-2 mb-2">
+              Empirical Unit Improvements
+            </h3>
+            <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+              Actionable insights are translated directly into updated unit triage checklists, equipment readiness standards, and staff clinical orientation protocols.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Governance Pillars Grid */}
-      <section className="w-[var(--container)] mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
-            <span className="font-mono text-xs text-[#028FCF] uppercase tracking-wider">
-              Governance Pillar 01
-            </span>
-            <h2 className="text-2xl font-semibold text-[#102C3A] mt-2 mb-4">
-              Monthly Morbidity & Mortality (M&M) Audits
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Every PMCG unit conducts mandatory monthly peer-led M&M audit sessions to review high-acuity cases, diagnostic decisions, and treatment outcomes in a reflective environment.
-            </p>
-            <ul className="space-y-2 text-xs text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#028FCF]" />
-                <span>Multi-disciplinary case reviews with nursing & specialist staff</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#028FCF]" />
-                <span>Standardized documentation & clinical outcome tracking</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#028FCF]" />
-                <span>Actionable protocol updates based on empirical audit findings</span>
-              </li>
-            </ul>
-          </div>
+      {/* Four Governance Pillars */}
+      <section className="py-[var(--section-space)] border-t border-border bg-card/40">
+        <div className="w-[var(--container)] mx-auto px-4">
+          <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
+            Clinical Quality Infrastructure
+          </p>
+          <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-8">
+            Four Pillars of PMCG Governance
+          </h2>
 
-          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
-            <span className="font-mono text-xs text-[#DF007F] uppercase tracking-wider">
-              Governance Pillar 02
-            </span>
-            <h2 className="text-2xl font-semibold text-[#102C3A] mt-2 mb-4">
-              Medical Director & Clinical Leadership
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              We appoint experienced senior emergency physicians to lead each casualty unit, ensuring seamless integration with hospital executive boards and specialist call rosters.
-            </p>
-            <ul className="space-y-2 text-xs text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#DF007F]" />
-                <span>Direct operational liaison with hospital general managers</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#DF007F]" />
-                <span>Specialist referral network coordination & escalation pathways</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#DF007F]" />
-                <span>Strict adherence to HPCSA & SASOG clinical guidelines</span>
-              </li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--gap)]">
+            <div className="border border-border p-[clamp(1.5rem,2.5vw,2rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+              <span className="text-[length:var(--text-small)] text-muted-foreground font-semibold uppercase tracking-wider block mb-2">
+                Governance Pillar 01
+              </span>
+              <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mb-4">
+                Monthly Morbidity & Mortality (M&M) Audits
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-4">
+                Every PMCG unit conducts mandatory monthly peer-led M&M audit sessions to review high-acuity cases, diagnostic decisions, and treatment outcomes in a reflective environment.
+              </p>
+              <ul className="space-y-2 text-[length:var(--text-small)] text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Multidisciplinary case reviews with nursing & specialist staff</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Standardized documentation & clinical outcome tracking</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Strict patient data confidentiality & de-identified case presentation</span>
+                </li>
+              </ul>
+            </div>
 
-          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
-            <span className="font-mono text-xs text-[#F29B01] uppercase tracking-wider">
-              Governance Pillar 03
-            </span>
-            <h2 className="text-2xl font-semibold text-[#102C3A] mt-2 mb-4">
-              Quality Metrics & Triage Efficiency
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Our clinical management software tracks real-time patient wait times, triage categorization ratios, and door-to-doctor clinical performance metrics.
-            </p>
-            <ul className="space-y-2 text-xs text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F29B01]" />
-                <span>Real-time dashboard reporting for hospital executives</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F29B01]" />
-                <span>Continuous patient satisfaction & complaint resolution tracking</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F29B01]" />
-                <span>Infection control & environmental safety compliance</span>
-              </li>
-            </ul>
-          </div>
+            <div className="border border-border p-[clamp(1.5rem,2.5vw,2rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+              <span className="text-[length:var(--text-small)] text-muted-foreground font-semibold uppercase tracking-wider block mb-2">
+                Governance Pillar 02
+              </span>
+              <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mb-4">
+                Medical Director & Clinical Leadership
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-4">
+                We appoint experienced senior emergency physicians to lead each casualty unit, ensuring seamless integration with hospital executive boards and specialist call rosters.
+              </p>
+              <ul className="space-y-2 text-[length:var(--text-small)] text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Direct operational liaison with hospital general managers</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Specialist referral network coordination & escalation pathways</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Strict adherence to HPCSA & SASOG clinical guidelines</span>
+                </li>
+              </ul>
+            </div>
 
-          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
-            <span className="font-mono text-xs text-[#79B947] uppercase tracking-wider">
-              Governance Pillar 04
-            </span>
-            <h2 className="text-2xl font-semibold text-[#102C3A] mt-2 mb-4">
-              Doctor Placement & Staffing Stability
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              PMCG maintains a vetted pool of qualified emergency doctors, guaranteeing 100% shift coverage without reliance on unverified locum staffing.
-            </p>
-            <ul className="space-y-2 text-xs text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#79B947]" />
-                <span>Rigorous credentialing & ATLS/ACLS qualification verification</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#79B947]" />
-                <span>Structured orientation & unit-specific clinical onboarding</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#79B947]" />
-                <span>Continuous CME point completion requirements</span>
-              </li>
-            </ul>
+            <div className="border border-border p-[clamp(1.5rem,2.5vw,2rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+              <span className="text-[length:var(--text-small)] text-muted-foreground font-semibold uppercase tracking-wider block mb-2">
+                Governance Pillar 03
+              </span>
+              <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mb-4">
+                Quality Metrics & Triage Efficiency
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-4">
+                Our clinical management protocols monitor real-time triage categorization ratios, door-to-doctor times, and acute clinical performance metrics.
+              </p>
+              <ul className="space-y-2 text-[length:var(--text-small)] text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Transparent dashboard reporting for hospital executives</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Continuous patient feedback & complaint resolution auditing</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Infection control & environmental safety compliance</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="border border-border p-[clamp(1.5rem,2.5vw,2rem)] bg-card text-card-foreground rounded-[var(--radius-card)]">
+              <span className="text-[length:var(--text-small)] text-muted-foreground font-semibold uppercase tracking-wider block mb-2">
+                Governance Pillar 04
+              </span>
+              <h3 className="text-[length:var(--text-h3)] font-heading text-foreground mb-4">
+                Doctor Staffing & Credentialing Stability
+              </h3>
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-4">
+                PMCG maintains a thoroughly vetted pool of qualified emergency doctors, guaranteeing 100% shift coverage across Netcare N17, Pretoria East, and Kroon Hospital.
+              </p>
+              <ul className="space-y-2 text-[length:var(--text-small)] text-muted-foreground">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Rigorous credentialing & ATLS/ACLS qualification verification</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Structured orientation & unit-specific clinical onboarding</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>Continuous CPD point completion requirements</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Leadership Team Spotlight */}
-      <section className="bg-[#EBF3F8] py-16 border-y border-border">
+      <section className="py-[var(--section-space)] border-t border-border">
         <div className="w-[var(--container)] mx-auto px-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#028FCF] mb-2">
+          <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3">
             Governance Directors
           </p>
-          <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-[#102C3A] mb-8">
+          <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-8">
             Clinical Audit & Governance Leaders
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="flex gap-6 bg-background p-6 border border-border rounded-[var(--radius-card)] items-center">
-              <img
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--gap)]">
+            <div className="flex gap-6 bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)] items-center">
+              <Media
                 src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-r61rvszn.jpg"
-                alt="Dr Therese Van Graan"
-                className="w-24 h-24 object-cover shrink-0 rounded-full"
+                alt="Dr Therese Van Graan - Head of Clinical Governance & Audits"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-cover shrink-0 rounded-full"
               />
               <div>
-                <h3 className="font-semibold text-lg text-[#102C3A]">Dr Therese Van Graan</h3>
-                <p className="font-mono text-xs text-[#DF007F] uppercase tracking-wider mb-2">
+                <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground">Dr Therese Van Graan</h3>
+                <p className="text-[length:var(--text-small)] text-muted-foreground uppercase tracking-wider font-medium mb-2">
                   Head of Clinical Governance & Audits
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
                   Overseeing unit quality assurance, M&M meeting structures, and evidence-based emergency practice across PMCG partner facilities.
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-6 bg-background p-6 border border-border rounded-[var(--radius-card)] items-center">
-              <img
+            <div className="flex gap-6 bg-card text-card-foreground p-[clamp(1.25rem,2vw,1.75rem)] border border-border rounded-[var(--radius-card)] items-center">
+              <Media
                 src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256518-l79a78xz.jpg"
-                alt="Dr Tyler McKee"
-                className="w-24 h-24 object-cover shrink-0 rounded-full"
+                alt="Dr Tyler McKee - Medical Operations Director"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-cover shrink-0 rounded-full"
               />
               <div>
-                <h3 className="font-semibold text-lg text-[#102C3A]">Dr Tyler McKee</h3>
-                <p className="font-mono text-xs text-[#028FCF] uppercase tracking-wider mb-2">
+                <h3 className="font-heading text-[length:calc(var(--text-h3)*0.85)] text-foreground">Dr Tyler McKee</h3>
+                <p className="text-[length:var(--text-small)] text-muted-foreground uppercase tracking-wider font-medium mb-2">
                   Medical Operations Director
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
                   Leading doctor staffing, specialist communication, and acute resuscitation standards at Netcare partner units.
                 </p>
               </div>
