@@ -16,10 +16,37 @@ export default function GovernancePage() {
         </p>
       </section>
 
+      {/* Featured Clinical Leadership Team Banner (Attached Image 2) */}
+      <section className="w-[var(--container)] mx-auto px-4 py-12">
+        <div className="border border-border bg-card rounded-[var(--radius-card)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center shadow-md">
+          <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[380px] overflow-hidden">
+            <img
+              src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg"
+              alt="Prime Medical Casualty Group Multidisciplinary Staff and Leadership"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-5 p-8 flex flex-col justify-center">
+            <span className="inline-block px-3 py-1 bg-[#028FCF]/10 text-[#028FCF] font-mono text-xs uppercase tracking-wider mb-3 rounded-full w-fit">
+              Peer-Led Quality Oversight
+            </span>
+            <h2 className="text-2xl font-bold text-[#102C3A] mb-3">
+              Multidisciplinary Auditing & Protocol Excellence
+            </h2>
+            <p className="text-xs text-muted-foreground leading-relaxed mb-6">
+              Our doctors, clinical coordinators, and nursing managers collaborate closely to establish transparent patient safety protocols and benchmark emergency clinical outcomes.
+            </p>
+            <a href="#contact" className="btn-primary btn-sm self-start">
+              Discuss Hospital Management &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Governance Pillars Grid */}
-      <section className="w-[var(--container)] mx-auto px-4 py-16">
+      <section className="w-[var(--container)] mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-border p-8 bg-card">
+          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
             <span className="font-mono text-xs text-[#028FCF] uppercase tracking-wider">
               Governance Pillar 01
             </span>
@@ -45,7 +72,7 @@ export default function GovernancePage() {
             </ul>
           </div>
 
-          <div className="border border-border p-8 bg-card">
+          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
             <span className="font-mono text-xs text-[#DF007F] uppercase tracking-wider">
               Governance Pillar 02
             </span>
@@ -71,7 +98,7 @@ export default function GovernancePage() {
             </ul>
           </div>
 
-          <div className="border border-border p-8 bg-card">
+          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
             <span className="font-mono text-xs text-[#F29B01] uppercase tracking-wider">
               Governance Pillar 03
             </span>
@@ -97,7 +124,7 @@ export default function GovernancePage() {
             </ul>
           </div>
 
-          <div className="border border-border p-8 bg-card">
+          <div className="border border-border p-8 bg-card rounded-[var(--radius-card)]">
             <span className="font-mono text-xs text-[#79B947] uppercase tracking-wider">
               Governance Pillar 04
             </span>
@@ -136,11 +163,11 @@ export default function GovernancePage() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="flex gap-6 bg-background p-6 border border-border items-center">
+            <div className="flex gap-6 bg-background p-6 border border-border rounded-[var(--radius-card)] items-center">
               <img
                 src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-r61rvszn.jpg"
                 alt="Dr Therese Van Graan"
-                className="w-24 h-24 object-cover shrink-0"
+                className="w-24 h-24 object-cover shrink-0 rounded-full"
               />
               <div>
                 <h3 className="font-semibold text-lg text-[#102C3A]">Dr Therese Van Graan</h3>
@@ -153,11 +180,11 @@ export default function GovernancePage() {
               </div>
             </div>
 
-            <div className="flex gap-6 bg-background p-6 border border-border items-center">
+            <div className="flex gap-6 bg-background p-6 border border-border rounded-[var(--radius-card)] items-center">
               <img
                 src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256518-l79a78xz.jpg"
                 alt="Dr Tyler McKee"
-                className="w-24 h-24 object-cover shrink-0"
+                className="w-24 h-24 object-cover shrink-0 rounded-full"
               />
               <div>
                 <h3 className="font-semibold text-lg text-[#102C3A]">Dr Tyler McKee</h3>
