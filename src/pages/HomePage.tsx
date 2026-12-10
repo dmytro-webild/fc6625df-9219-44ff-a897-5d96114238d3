@@ -280,7 +280,7 @@ export default function HomePage() {
               description:
                 "24/7 trauma & emergency department unit at Netcare N17 Hospital in Springs. Fully staffed with dedicated emergency physicians and trauma nurses.",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg?_wi=1",
               imageAlt: "Netcare N17 Hospital Springs",
               href: "/units",
             },
@@ -290,7 +290,7 @@ export default function HomePage() {
               description:
                 "High-acuity emergency casualty unit delivering advanced emergency medicine, specialist clinical governance, and resuscitation care at Netcare Pretoria East Hospital.",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg?_wi=1",
               imageAlt: "Netcare Pretoria East Hospital",
               href: "/units",
             },
@@ -769,12 +769,12 @@ export default function HomePage() {
             },
             {
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928136171-skt9k2u3.jpg?_wi=2",
               imageAlt: "Netcare Pretoria East Casualty Facility",
             },
             {
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796928137611-fuec050j.jpg?_wi=2",
               imageAlt: "Netcare N17 Springs Casualty Facility",
             },
           ]}
