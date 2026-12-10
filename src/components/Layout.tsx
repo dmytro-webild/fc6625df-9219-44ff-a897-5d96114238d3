@@ -11,23 +11,19 @@ export default function Layout() {
           navItems={[
             {
               name: "Our Units",
-              href: "#gallery"
-            },
-            {
-              name: "Services",
-              href: "#services"
+              href: "/units"
             },
             {
               name: "Governance",
-              href: "#process"
+              href: "/governance"
             },
             {
-              name: "Community",
-              href: "#testimonial"
+              name: "Services",
+              href: "/governance"
             },
             {
               name: "Contact",
-              href: "#contact"
+              href: "/units#contact"
             }
           ]}
           contact={{
@@ -52,12 +48,8 @@ export default function Layout() {
               href: "/governance"
             },
             {
-              text: "Education & Careers",
-              href: "/education"
-            },
-            {
-              text: "Employers & IOD",
-              href: "/employers"
+              text: "Services",
+              href: "/governance"
             },
             {
               text: "LinkedIn",

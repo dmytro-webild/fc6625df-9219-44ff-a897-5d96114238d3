@@ -28,31 +28,30 @@ const defaultColumns: FooterColumn[] = [
     title: "Hospital Units",
     links: [
       { text: "Netcare N17 Hospital (Springs)", href: "/units#n17" },
-      { text: "Netcare Pretoria East Hospital", href: "/units#pretoria" },
-      { text: "Netcare Kroon Hospital (Kroonstad)", href: "/units#kroon" },
+      { text: "Netcare Pretoria East Hospital", href: "/units#pretoria-east" },
+      { text: "Netcare Kroon Hospital (Kroonstad)", href: "/units#kroonstad" },
     ],
   },
   {
-    title: "Focus Areas",
+    title: "Clinical Leadership Team",
     links: [
       { text: "Emergency Department Leadership", href: "/governance" },
       { text: "Clinical Governance & M&M Audits", href: "/governance" },
       { text: "CPD Educational Lectures", href: "/education" },
-      { text: "Employer IOD & COIDA Care", href: "/employers" },
     ],
   },
   {
     title: "Careers & Team",
     links: [
       { text: "Doctor Placement Opportunities", href: "/education" },
-      { text: "Clinical Leadership Team", href: "/#team" },
-      { text: "Contact Administration", href: "#contact" },
+      { text: "Employer IOD & COIDA Care", href: "/employers" },
+      { text: "Contact Administration", href: "/units#contact" },
     ],
   },
   {
     title: "Contact & Legal",
     links: [
-      { text: "+27 11 365 1555", href: "tel:+27113651555" },
+      { text: "011 365 1555", href: "tel:+27113651555" },
       { text: "info@casualtygroup.co.za", href: "mailto:info@casualtygroup.co.za" },
       { text: "Our Hospital Units", href: "/units" },
     ],
