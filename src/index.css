@@ -161,7 +161,7 @@
     --b-end: 1.5rem;
     --b-ease: cubic-bezier(0.44, 0, 0.56, 1);
     min-height: var(--b-h);
-    padding: var(--b-in) calc(var(--b-in) + var(--b-chip) + var(--b-gap)) var(--b-in) var(--b-end);
+    padding: var(--b-in) var(--b-end) var(--b-in) calc(var(--b-in) + var(--b-chip) + var(--b-gap));
     border-radius: var(--b-r);
     overflow: hidden;
     font-family: var(--font-body);
@@ -208,10 +208,10 @@
     z-index: -1;
     top: var(--b-in);
     bottom: var(--b-in);
-    right: var(--b-in);
+    left: var(--b-in);
     width: var(--b-chip);
     border-radius: var(--b-cr);
-    transition: width 0.4s var(--b-ease), right 0.4s var(--b-ease), left 0.4s var(--b-ease);
+    transition: width 0.4s var(--b-ease);
   }
 
   .btn-primary::after,
@@ -219,14 +219,14 @@
     content: "";
     position: absolute;
     top: 50%;
-    right: calc(var(--b-in) + (var(--b-chip) - var(--b-arrow)) / 2);
+    left: calc(var(--b-in) + (var(--b-chip) - var(--b-arrow)) / 2);
     width: var(--b-arrow);
     height: var(--b-arrow);
     translate: 0 -50%;
     -webkit-mask: var(--chip-arrow) center / contain no-repeat;
     mask: var(--chip-arrow) center / contain no-repeat;
     transition:
-      right 0.4s var(--b-ease),
+      left 0.4s var(--b-ease),
       background-color 0.3s var(--b-ease);
   }
 
@@ -239,12 +239,11 @@
   .btn-primary:hover::before,
   .btn-secondary:hover::before {
     width: calc(100% - 2 * var(--b-in));
-    right: var(--b-in);
   }
 
   .btn-primary:hover::after,
   .btn-secondary:hover::after {
-    right: calc(var(--b-in) + (var(--b-chip) - var(--b-arrow)) / 2);
+    left: calc(100% - var(--b-in) - (var(--b-chip) + var(--b-arrow)) / 2);
   }
 
   .btn-primary:active,
@@ -266,7 +265,7 @@
   }
 
   .btn-primary:hover {
-    color: var(--accent-foreground);
+    color: var(--primary);
   }
 
   .btn-secondary {
