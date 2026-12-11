@@ -72,8 +72,8 @@ export const LEADERSHIP_PROFILES: LeaderProfile[] = [
     unit: "Netcare Pretoria East Hospital",
     unitId: "pretoria-east",
     image:
-      "photo://portrait of Johannes Jansen Van Rensburg Admin Lead",
-    imageAlt: "Johannes Jansen Van Rensburg - Admin Lead at Netcare Pretoria East Hospital",
+      "https://img.b2bpic.net/free-photo/close-up-health-worker_23-2149112572.jpg",
+    imageAlt: "Close up on health worker",
     bio: "Coordinates casualty practice operations, hospital management liaison, and patient care logistics at Netcare Pretoria East.",
   },
   {
