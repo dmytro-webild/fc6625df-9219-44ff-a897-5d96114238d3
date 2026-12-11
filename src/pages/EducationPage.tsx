@@ -7,7 +7,7 @@ export default function EducationPage() {
   const verifiedLectures = [
     {
       title: "Acute Trauma Resuscitation & Airway Management",
-      speaker: "Dr Tyler McKee (Emergency Physician)",
+      speaker: "Dr Michael Boshoff (Clinical Lead, Pretoria East)",
       accreditationStatus: "Verified CPD-Accredited",
       accreditation: "3 CPD Points (Category 1)",
       date: "Monthly Interactive Hybrid Lecture",
@@ -15,7 +15,7 @@ export default function EducationPage() {
     },
     {
       title: "Paediatric Emergency Triage & Diagnostic Pitfalls",
-      speaker: "Dr Therese Van Graan (Clinical Audit Lead)",
+      speaker: "Dr Collet Nyamande (Clinical Lead, Netcare N17)",
       accreditationStatus: "Verified CPD-Accredited",
       accreditation: "2 CPD Points (Ethics & Clinical)",
       date: "Quarterly Specialist Seminar",
@@ -23,7 +23,7 @@ export default function EducationPage() {
     },
     {
       title: "COIDA & Injury on Duty Medico-Legal Compliance",
-      speaker: "Nomvula Dlamini & Practice Panel",
+      speaker: "Jabu Mvubu, Katlego Mothakgodi & Admin Panel",
       accreditationStatus: "Verified CPD-Accredited",
       accreditation: "2 CPD Points (Ethics & Legal)",
       date: "Bi-Monthly Workshop",
