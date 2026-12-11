@@ -1,0 +1,187 @@
+import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
+import EditablePhotoCollections from "@/components/sections/gallery/EditablePhotoCollections";
+import { LEADERSHIP_PROFILES, GENERAL_CONTACT_EMAIL } from "@/data/contactData";
+import { ShieldCheck, UserCheck, Building2, Stethoscope } from "lucide-react";
+
+export default function AboutPage() {
+  const clinicalLeads = LEADERSHIP_PROFILES.filter(
+    (p) => p.title === "Clinical Lead"
+  );
+  const adminLeads = LEADERSHIP_PROFILES.filter(
+    (p) => p.title === "Admin Lead"
+  );
+
+  return (
+    <div className="pt-24 pb-16 bg-background text-foreground">
+      {/* Header Banner */}
+      <section className="w-[var(--container)] mx-auto px-4 py-12 border-b border-border">
+        <p className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 font-medium">
+          About PMCG & Practice Leadership
+        </p>
+        <h1 className="text-[length:var(--text-h1)] font-heading leading-[1.2] tracking-[var(--heading-tracking)] text-foreground">
+          Emergency Clinical Excellence & Practice Management
+        </h1>
+        <p className="mt-4 max-w-2xl text-muted-foreground text-[length:var(--text-body-lg)] leading-relaxed">
+          Prime Medical Casualty Group (PMCG) manages 24/7 emergency casualty departments across South Africa. Our multidisciplinary team combines clinical oversight, emergency physician leadership, and dedicated practice administration across Netcare N17, Netcare Pretoria East, and Netcare Kroon Hospital.
+        </p>
+      </section>
+
+      {/* Leadership Section */}
+      <section id="leadership" className="w-[var(--container)] mx-auto px-4 py-[var(--section-space)]">
+        <div className="max-w-3xl mb-12">
+          <span className="rounded-full bg-secondary px-3.5 py-1 text-[length:var(--text-label)] text-secondary-foreground w-fit mb-3 inline-block font-medium">
+            Operational Leadership & Governance
+          </span>
+          <h2 className="text-[length:var(--text-h2)] font-heading leading-tight text-foreground mb-4">
+            Our Hospital Unit Leadership Team
+          </h2>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            Each PMCG casualty department is anchored by a Clinical Lead managing emergency resuscitation standards and medical governance, paired with an Admin Lead overseeing casualty practice workflows and statutory COIDA/IOD employer reporting.
+          </p>
+        </div>
+
+        {/* 6 Leadership Profiles Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          {LEADERSHIP_PROFILES.map((profile, index) => (
+            <div
+              key={`${profile.name}-${index}`}
+              className="border border-border bg-card p-5 flex flex-col justify-between rounded-[var(--radius-card)] shadow-xs hover:border-[#028FCF] transition-all group"
+            >
+              <div>
+                <div className="aspect-[3/4] overflow-hidden mb-4 rounded-[var(--radius-image)] bg-muted relative">
+                  <img
+                    src={profile.image}
+                    alt={profile.imageAlt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-2.5 left-2.5">
+                    <span
+                      className={`inline-block px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider font-bold rounded-full shadow-xs ${
+                        profile.title === "Clinical Lead"
+                          ? "bg-[#028FCF] text-white"
+                          : "bg-[#DF007F] text-white"
+                      }`}
+                    >
+                      {profile.title}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground mb-1">
+                  <Building2 className="size-3.5 text-accent" />
+                  <span>{profile.unit}</span>
+                </div>
+
+                <h3 className="text-lg font-bold text-foreground mb-0.5">
+                  {profile.name}
+                </h3>
+
+                <p className="font-mono text-xs text-[#028FCF] uppercase tracking-wider font-semibold mb-2">
+                  {profile.role}
+                </p>
+
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                  {profile.bio}
+                </p>
+              </div>
+
+              <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                <span className="flex items-center gap-1 font-medium">
+                  {profile.title === "Clinical Lead" ? (
+                    <Stethoscope className="size-3.5 text-[#028FCF]" />
+                  ) : (
+                    <UserCheck className="size-3.5 text-[#DF007F]" />
+                  )}
+                  {profile.title}
+                </span>
+                <a
+                  href={`/units#${profile.unitId}`}
+                  className="font-mono text-[0.7rem] uppercase tracking-wider text-[#028FCF] hover:underline font-semibold"
+                >
+                  View Unit &rarr;
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Clinical vs Admin Summary Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-card p-8 border border-border rounded-[var(--radius-card)] mb-12 shadow-xs">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-[#028FCF] font-heading text-lg font-bold">
+              <Stethoscope className="size-5" />
+              Clinical Leadership Responsibilities
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Clinical Leads ({clinicalLeads.map((c) => c.name).join(", ")}) direct emergency triage protocols, resuscitation pathways, Morbidity & Mortality audits, and physician scheduling to maintain high clinical care standards.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-[#DF007F] font-heading text-lg font-bold">
+              <UserCheck className="size-5" />
+              Administrative Leadership Responsibilities
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Admin Leads ({adminLeads.map((a) => a.name).join(", ")}) oversee patient admission desks, employer COIDA statutory claims, hospital management integration, and day-to-day casualty logistics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Governance & Staffing Standards */}
+      <section className="w-[var(--container)] mx-auto px-4 py-8">
+        <div className="border border-border bg-card p-8 rounded-[var(--radius-card)] shadow-xs">
+          <div className="flex items-center gap-2 mb-3 text-foreground font-heading text-xl font-bold">
+            <ShieldCheck className="size-6 text-[#028FCF]" />
+            PMCG Quality & HPCSA Compliance Commitment
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            All PMCG emergency physicians and healthcare staff hold current registration with the Health Professions Council of South Africa (HPCSA). Our governance structure guarantees 24/7 doctor coverage, standardized acute care protocols, and monthly peer-reviewed clinical audits.
+          </p>
+        </div>
+      </section>
+
+      {/* Photo Collections */}
+      <EditablePhotoCollections />
+
+      {/* General & Leadership Contact Form */}
+      <div id="contact" className="pt-12">
+        <ContactUnderlineForm
+          title="Connect with PMCG Leadership & Administration"
+          formTitle="General & Management Inquiry"
+          fields={[
+            {
+              name: "fullName",
+              label: "Full Name",
+              type: "text",
+              placeholder: "Your name",
+              required: true,
+            },
+            {
+              name: "email",
+              label: "Email Address",
+              type: "email",
+              placeholder: GENERAL_CONTACT_EMAIL,
+              required: true,
+            },
+            {
+              name: "phone",
+              label: "Contact Phone Number",
+              type: "tel",
+              placeholder: "011 365 1555",
+              required: true,
+            },
+            {
+              name: "message",
+              label: "Inquiry Details",
+              type: "textarea",
+              placeholder: "How can our leadership or administrative team assist you?",
+              required: true,
+            },
+          ]}
+          button={{ text: "Send Message to PMCG" }}
+        />
+      </div>
+    </div>
+  );
+}

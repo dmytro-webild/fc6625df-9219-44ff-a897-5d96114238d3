@@ -11,6 +11,10 @@ export default function Layout() {
           brand="PMCG"
           navItems={[
             {
+              name: "About & Leadership",
+              href: "/about"
+            },
+            {
               name: "Our Units",
               href: "/units"
             },
@@ -48,6 +52,10 @@ export default function Layout() {
         <FooterWordmarkLanding
           brand="PMCG"
           links={[
+            {
+              text: "About & Leadership",
+              href: "/about"
+            },
             {
               text: "Our Hospital Units",
               href: "/units"

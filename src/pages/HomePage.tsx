@@ -10,6 +10,7 @@ import ContactUnderlineForm from "@/components/sections/contact/ContactUnderline
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import PmcgArcs from "@/components/models/PmcgArcs";
+import { LEADERSHIP_PROFILES } from "@/data/contactData";
 
 export default function HomePage() {
   return (
@@ -187,74 +188,45 @@ export default function HomePage() {
           </div>
 
           {/* Individual Leadership Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="border border-border p-5 bg-card rounded-[var(--radius-card)] group hover:border-[#028FCF] transition-all">
-              <div className="aspect-square overflow-hidden mb-4 rounded-[var(--radius-image)] bg-gray-200">
-                <img
-                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256518-l79a78xz.jpg"
-                  alt="Dr Tyler McKee - PMCG Emergency Physician"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {LEADERSHIP_PROFILES.map((profile, i) => (
+              <div
+                key={`${profile.name}-${i}`}
+                className="border border-border p-5 bg-card rounded-[var(--radius-card)] group hover:border-[#028FCF] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="aspect-[3/4] overflow-hidden mb-4 rounded-[var(--radius-image)] bg-muted relative">
+                    <img
+                      src={profile.image}
+                      alt={profile.imageAlt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span
+                      className={`absolute top-2 left-2 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider font-bold rounded-full ${
+                        profile.title === "Clinical Lead"
+                          ? "bg-[#028FCF] text-white"
+                          : "bg-[#DF007F] text-white"
+                      }`}
+                    >
+                      {profile.title}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-lg text-[#102C3A]">{profile.name}</h3>
+                  <p className="font-mono text-xs text-[#028FCF] uppercase tracking-wider mt-0.5 font-semibold">
+                    {profile.role}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                    {profile.bio}
+                  </p>
+                </div>
+                <div className="pt-3 mt-4 border-t border-border flex items-center justify-between text-[0.7rem] font-mono text-muted-foreground uppercase">
+                  <span>{profile.unit}</span>
+                  <a href={`/units#${profile.unitId}`} className="text-[#028FCF] hover:underline font-bold">
+                    View &rarr;
+                  </a>
+                </div>
               </div>
-              <h3 className="font-semibold text-lg text-[#102C3A]">Dr Tyler McKee</h3>
-              <p className="font-mono text-xs text-[#028FCF] uppercase tracking-wider mt-1">
-                Emergency Physician
-              </p>
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Specialist in acute resuscitation, ED workflow optimization, and doctor team coordination.
-              </p>
-            </div>
-
-            <div className="border border-border p-5 bg-card rounded-[var(--radius-card)] group hover:border-[#DF007F] transition-all">
-              <div className="aspect-square overflow-hidden mb-4 rounded-[var(--radius-image)] bg-gray-200">
-                <img
-                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-r61rvszn.jpg"
-                  alt="Dr Therese Van Graan - PMCG Clinical Audit Lead"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <h3 className="font-semibold text-lg text-[#102C3A]">Dr Therese Van Graan</h3>
-              <p className="font-mono text-xs text-[#DF007F] uppercase tracking-wider mt-1">
-                Clinical Audit Lead
-              </p>
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Directing monthly Morbidity & Mortality audit sessions and patient safety oversight.
-              </p>
-            </div>
-
-            <div className="border border-border p-5 bg-card rounded-[var(--radius-card)] group hover:border-[#F29B01] transition-all">
-              <div className="aspect-square overflow-hidden mb-4 rounded-[var(--radius-image)] bg-gray-200">
-                <img
-                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256517-dzkecxuy.jpg"
-                  alt="Dr Siyabonga Mavuso - Emergency Medicine Lead"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <h3 className="font-semibold text-lg text-[#102C3A]">Dr Siyabonga Mavuso</h3>
-              <p className="font-mono text-xs text-[#F29B01] uppercase tracking-wider mt-1">
-                Emergency Medicine Lead
-              </p>
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Overseeing trauma resuscitation protocols and acute outpatient care.
-              </p>
-            </div>
-
-            <div className="border border-border p-5 bg-card rounded-[var(--radius-card)] group hover:border-[#79B947] transition-all">
-              <div className="aspect-square overflow-hidden mb-4 rounded-[var(--radius-image)] bg-gray-200">
-                <img
-                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-cc6zow6v.jpg"
-                  alt="Nomvula Dlamini - Practice & IOD Coordinator"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <h3 className="font-semibold text-lg text-[#102C3A]">Nomvula Dlamini</h3>
-              <p className="font-mono text-xs text-[#79B947] uppercase tracking-wider mt-1">
-                Practice & IOD Coordinator
-              </p>
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                Managing employer COIDA statutory reporting and emergency practice logistics.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -596,30 +568,30 @@ export default function HomePage() {
           items={[
             {
               quote:
-                "Our team conducts emergency literacy and basic first-aid workshops for high school learners in Springs and Pretoria.",
-              name: "Dr Tyler McKee",
-              role: "Emergency Physician & Education Lead",
+                "Our emergency doctor team conducts trauma triage training and resuscitation workshops to ensure rapid acute care at Netcare N17 Hospital.",
+              name: "Dr Collet Nyamande",
+              role: "Clinical Lead (Netcare N17)",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256518-l79a78xz.jpg",
-              imageAlt: "Dr Tyler McKee",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520233-glti6kys.jpg",
+              imageAlt: "Dr Collet Nyamande",
             },
             {
               quote:
-                "Through continuous clinical governance and Morbidity & Mortality reviews, we build safer emergency pathways for every patient.",
-              name: "Dr Therese Van Graan",
-              role: "Clinical Audit Director",
+                "Through continuous clinical governance, cardiovascular integration, and monthly Morbidity & Mortality reviews, we build safer emergency care pathways.",
+              name: "Dr Michael Boshoff",
+              role: "Clinical Lead (Pretoria East)",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-r61rvszn.jpg",
-              imageAlt: "Dr Therese Van Graan",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520237-df0p5ofw.jpg",
+              imageAlt: "Dr Michael Boshoff",
             },
             {
               quote:
-                "Helping injured workers receive immediate emergency care and assisting employers with seamless COIDA documentation.",
-              name: "Nomvula Dlamini",
-              role: "Practice Manager & IOD Lead",
+                "Delivering 24/7 regional casualty care and community medical support for Netcare Kroon Hospital in the Free State.",
+              name: "Dr Sinethemba Mqadi",
+              role: "Clinical Lead (Netcare Kroon)",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796929256519-cc6zow6v.jpg",
-              imageAlt: "Nomvula Dlamini",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+              imageAlt: "Dr Sinethemba Mqadi",
             },
           ]}
         />

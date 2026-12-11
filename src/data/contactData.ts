@@ -1,3 +1,14 @@
+export interface LeaderProfile {
+  name: string;
+  role: string;
+  title: "Clinical Lead" | "Admin Lead";
+  unit: string;
+  unitId: string;
+  image: string;
+  imageAlt: string;
+  bio: string;
+}
+
 export interface UnitContactInfo {
   id: string;
   name: string;
@@ -9,6 +20,8 @@ export interface UnitContactInfo {
   phoneCasualtyTel: string;
   emergencyHours: string;
   leadDoctor: string;
+  clinicalLead: LeaderProfile;
+  adminLead: LeaderProfile;
   entranceInfo: string;
   directionsUrl: string;
   image: string;
@@ -17,6 +30,75 @@ export interface UnitContactInfo {
 }
 
 export const GENERAL_CONTACT_EMAIL = "Cordelia@casualtygroup.co.za";
+
+export const LEADERSHIP_PROFILES: LeaderProfile[] = [
+  {
+    name: "Dr Collet Nyamande",
+    role: "Clinical Lead",
+    title: "Clinical Lead",
+    unit: "Netcare N17 Hospital (Springs)",
+    unitId: "n17",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520233-glti6kys.jpg",
+    imageAlt: "Dr Collet Nyamande - Clinical Lead at Netcare N17 Springs Hospital",
+    bio: "Oversees acute emergency clinical care, trauma triage standards, and physician management at Netcare N17 Hospital.",
+  },
+  {
+    name: "Jabu Mvubu",
+    role: "Admin Lead",
+    title: "Admin Lead",
+    unit: "Netcare N17 Hospital (Springs)",
+    unitId: "n17",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520239-yseqw91x.jpg",
+    imageAlt: "Jabu Mvubu - Admin Lead at Netcare N17 Springs Hospital",
+    bio: "Manages emergency department administration, patient reception workflows, and COIDA/IOD employer reporting at Netcare N17.",
+  },
+  {
+    name: "Dr Michael Boshoff",
+    role: "Clinical Lead",
+    title: "Clinical Lead",
+    unit: "Netcare Pretoria East Hospital",
+    unitId: "pretoria-east",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520237-df0p5ofw.jpg",
+    imageAlt: "Dr Michael Boshoff - Clinical Lead at Netcare Pretoria East Hospital",
+    bio: "Directs resuscitation protocols, high-acuity trauma oversight, and specialist integration at Netcare Pretoria East Hospital.",
+  },
+  {
+    name: "Johannes Jansen Van Rensburg",
+    role: "Admin Lead",
+    title: "Admin Lead",
+    unit: "Netcare Pretoria East Hospital",
+    unitId: "pretoria-east",
+    image:
+      "https://img.b2bpic.net/free-photo/close-up-health-worker_23-2149112572.jpg",
+    imageAlt: "Close up on health worker",
+    bio: "Coordinates casualty practice operations, hospital management liaison, and patient care logistics at Netcare Pretoria East.",
+  },
+  {
+    name: "Dr Sinethemba Mqadi",
+    role: "Clinical Lead",
+    title: "Clinical Lead",
+    unit: "Netcare Kroon Hospital (Kroonstad)",
+    unitId: "kroonstad",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+    imageAlt: "Dr Sinethemba Mqadi - Clinical Lead at Netcare Kroon Hospital",
+    bio: "Leads regional emergency casualty services, clinical quality audits, and emergency care pathways at Netcare Kroon Hospital.",
+  },
+  {
+    name: "Katlego Mothakgodi",
+    role: "Admin Lead",
+    title: "Admin Lead",
+    unit: "Netcare Kroon Hospital (Kroonstad)",
+    unitId: "kroonstad",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520238-pzuitsks.jpg",
+    imageAlt: "Katlego Mothakgodi - Admin Lead at Netcare Kroon Hospital",
+    bio: "Directs administrative reception, patient relations, and healthcare compliance documentation at Netcare Kroon Hospital.",
+  },
+];
 
 export const HOSPITAL_UNITS: UnitContactInfo[] = [
   {
@@ -29,7 +111,9 @@ export const HOSPITAL_UNITS: UnitContactInfo[] = [
     phoneCasualty: "",
     phoneCasualtyTel: "",
     emergencyHours: "24 Hours / 365 Days",
-    leadDoctor: "Dr Siyabonga Mavuso",
+    leadDoctor: "Dr Collet Nyamande",
+    clinicalLead: LEADERSHIP_PROFILES[0],
+    adminLead: LEADERSHIP_PROFILES[1],
     entranceInfo:
       "Primary Emergency Casualty Entrance via Tonk Meter Drive main gate. Direct ambulance transfer bay and dedicated emergency patient parking.",
     directionsUrl:
@@ -55,7 +139,9 @@ export const HOSPITAL_UNITS: UnitContactInfo[] = [
     phoneCasualty: "",
     phoneCasualtyTel: "",
     emergencyHours: "24 Hours / 365 Days",
-    leadDoctor: "Dr Tyler McKee",
+    leadDoctor: "Dr Michael Boshoff",
+    clinicalLead: LEADERSHIP_PROFILES[2],
+    adminLead: LEADERSHIP_PROFILES[3],
     entranceInfo:
       "Emergency Casualty Entrance located on Netcare Road. Dedicated triage bay, rapid cardiac stabilization suite, and visitor parking.",
     directionsUrl:
@@ -81,7 +167,9 @@ export const HOSPITAL_UNITS: UnitContactInfo[] = [
     phoneCasualty: "",
     phoneCasualtyTel: "",
     emergencyHours: "24 Hours / 365 Days",
-    leadDoctor: "Dr Therese Van Graan",
+    leadDoctor: "Dr Sinethemba Mqadi",
+    clinicalLead: LEADERSHIP_PROFILES[4],
+    adminLead: LEADERSHIP_PROFILES[5],
     entranceInfo:
       "Main entrance on 1 Du Plessis Street. 24/7 Regional trauma triage, outpatient care desk, and emergency ambulance reception.",
     directionsUrl:

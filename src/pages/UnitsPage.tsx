@@ -67,9 +67,47 @@ export default function UnitsPage() {
                     <span className="font-mono uppercase text-muted-foreground">Emergency Hours:</span>
                     <span className="font-semibold text-[#79B947]">{unit.emergencyHours}</span>
                   </div>
-                  <div className="flex justify-between text-xs py-1">
-                    <span className="font-mono uppercase text-muted-foreground">Clinical Lead:</span>
-                    <span className="font-semibold text-[#102C3A]">{unit.leadDoctor}</span>
+                </div>
+
+                {/* Unit Leadership Profiles */}
+                <div className="border-t border-b border-border py-4 mb-4 space-y-3">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#028FCF] font-semibold">
+                    Unit Leadership Team:
+                  </h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    {/* Clinical Lead */}
+                    <div className="p-2.5 bg-background border border-border/80 rounded-[var(--radius-image)] flex flex-col items-center text-center">
+                      <div className="w-16 h-20 mb-2 overflow-hidden rounded-[var(--radius-image)] bg-muted">
+                        <img
+                          src={unit.clinicalLead.image}
+                          alt={unit.clinicalLead.imageAlt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span className="font-mono text-[0.6rem] uppercase tracking-wider text-[#028FCF] font-bold">
+                        Clinical Lead
+                      </span>
+                      <h5 className="font-bold text-xs text-[#102C3A] mt-0.5 leading-snug">
+                        {unit.clinicalLead.name}
+                      </h5>
+                    </div>
+
+                    {/* Admin Lead */}
+                    <div className="p-2.5 bg-background border border-border/80 rounded-[var(--radius-image)] flex flex-col items-center text-center">
+                      <div className="w-16 h-20 mb-2 overflow-hidden rounded-[var(--radius-image)] bg-muted">
+                        <img
+                          src={unit.adminLead.image}
+                          alt={unit.adminLead.imageAlt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span className="font-mono text-[0.6rem] uppercase tracking-wider text-[#DF007F] font-bold">
+                        Admin Lead
+                      </span>
+                      <h5 className="font-bold text-xs text-[#102C3A] mt-0.5 leading-snug">
+                        {unit.adminLead.name}
+                      </h5>
+                    </div>
                   </div>
                 </div>
 

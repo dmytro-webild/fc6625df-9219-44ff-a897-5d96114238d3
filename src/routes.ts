@@ -6,6 +6,7 @@ export interface Route {
 
 export const routes: Route[] = [
   { path: '/', label: 'Home', pageFile: 'HomePage' },
+  { path: '/about', label: 'About & Leadership', pageFile: 'AboutPage' },
   { path: '/locations', label: 'Locations & Access', pageFile: 'LocationsPage' },
   { path: '/units', label: 'Our Units', pageFile: 'UnitsPage' },
   { path: '/governance', label: 'Clinical Governance', pageFile: 'GovernancePage' },
