@@ -6,12 +6,12 @@ import { Briefcase, Lock, CheckCircle } from "lucide-react";
 export default function EducationPage() {
   const verifiedLectures = [
     {
-      title: "Acute Trauma Resuscitation & Airway Management",
+      title: "Ultrasound Course Training",
       speaker: "Dr Michael Boshoff (Clinical Lead, Pretoria East)",
       accreditationStatus: "Verified CPD-Accredited",
       accreditation: "3 CPD Points (Category 1)",
-      date: "Monthly Interactive Hybrid Lecture",
-      description: "Advanced protocol review for difficult airway management, rapid sequence induction, and thoracic trauma stabilization in acute casualty settings.",
+      date: "Monthly Interactive Hybrid Workshop",
+      description: "Comprehensive point-of-care ultrasound (POCUS) hands-on training for emergency doctors, bedside diagnostic imaging, and vascular access protocols.",
     },
     {
       title: "Paediatric Emergency Triage & Diagnostic Pitfalls",
@@ -39,11 +39,11 @@ export default function EducationPage() {
       accreditation: "10 CPD Points (including 2 Ethics Points)",
       verified: true,
       description:
-        "A premier regional continuing medical education conference hosted by Prime Medical Casualty Group. Attended by emergency physicians, general practitioners, and nursing professionals from across the Free State. The program covered advanced trauma resuscitation, acute medical emergency triage, and medico-legal ethics in emergency practice.",
+        "A premier regional continuing medical education conference hosted by Prime Medical Casualty Group. Attended by emergency physicians, general practitioners, and nursing professionals from across the Free State. The program covered point-of-care ultrasound applications, acute medical emergency triage, and medico-legal ethics in emergency practice.",
       image:
-        "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg",
+        "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033456-e0c69you.jpg",
       topics: [
-        "High-Acuity Emergency Airway Protocols",
+        "Point-of-Care Ultrasound (POCUS) & Diagnostic Imaging",
         "Trauma Triage & Resuscitation Benchmarks",
         "Ethical & Medico-Legal Considerations in Acute Casualty Care",
         "Inter-Hospital Transfer & Rural Emergency Response",
@@ -71,8 +71,8 @@ export default function EducationPage() {
         <div className="border border-border bg-card rounded-[var(--radius-card)] text-card-foreground overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 items-center shadow-xs">
           <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[440px] overflow-hidden bg-muted">
             <Media
-              src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg"
-              alt="PMCG Emergency Physician Presenting CME Clinical Lecture"
+              src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033454-0pji8ww7.jpg"
+              alt="PMCG Emergency Physician Presenting CPD CME Educational Lecture"
               className="w-full h-full object-cover"
             />
           </div>
@@ -323,7 +323,7 @@ export default function EducationPage() {
           ]}
           servicesLabel="Select Academic Event"
           services={[
-            "Acute Trauma & Airway Management Lecture",
+            "Ultrasound Course Training Workshop",
             "Paediatric Emergency Triage Seminar",
             "COIDA Medico-Legal Workshop",
             "General CPD Points Inquiry",

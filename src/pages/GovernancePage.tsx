@@ -26,8 +26,8 @@ export default function GovernancePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
             <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:h-[460px] overflow-hidden bg-muted">
               <Media
-                src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg"
-                alt="Prime Medical Casualty Group Multidisciplinary Staff and Clinical Leadership in Training Session"
+                src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033458-bmt2f8tl.jpg"
+                alt="Multidisciplinary Morbidity & Mortality (M&M) Audit Session - PMCG Clinical Team"
                 className="w-full h-full object-cover"
               />
             </div>

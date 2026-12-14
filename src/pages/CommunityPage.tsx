@@ -46,31 +46,31 @@ export default function CommunityPage() {
             <div className="grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-12 items-center">
               <div data-wash-frame="" className="relative isolate aspect-[16/10] lg:aspect-auto lg:h-[420px] lg:col-span-7 overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-deep/30">
                 <Media
-                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404635-ss4duo4s.jpg"
-                  alt="Prime Medical Casualty Group Community Outreach Team"
+                  src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033459-qzrn679v.jpg"
+                  alt="PMCG Mandela Day Community Outreach Initiative"
                   className="size-full object-cover"
                 />
               </div>
 
               <div className="lg:col-span-5 p-[clamp(1.25rem,3vw,2.25rem)] flex flex-col justify-center">
                 <span className="w-fit rounded-full bg-secondary px-[0.875rem] py-[0.375rem] text-[length:var(--text-small)] font-medium text-secondary-foreground mb-4">
-                  Authentic Community Impact
+                  Community CSI & Social Outreach
                 </span>
                 <h2 className="font-heading text-[length:var(--text-h2)] leading-[1.25] tracking-[var(--heading-tracking)] text-foreground mb-4">
-                  Structured Governance for Community Initiatives
+                  Mandela Day Initiatives & Sanitary Pad Drives
                 </h2>
                 <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground mb-6">
-                  PMCG maintains strict standards of truthfulness and integrity across all corporate reporting. Every community project featured on our site represents verified, partner-approved outreach with authentic documented details.
+                  At PMCG, corporate social investment is driven by practical impact. Our clinical team actively participates in Mandela Day community projects and leads dedicated Sanitary Pad Drives to empower young underprivileged children and promote health dignity across local schools.
                 </p>
 
                 {/* Policy Highlight */}
                 <div className="rounded-[var(--radius-image)] bg-background p-4 border border-border/60">
                   <div className="flex items-center gap-2 mb-1.5 text-foreground font-heading text-[length:var(--text-small)] font-semibold uppercase tracking-wider">
                     <CheckCircle2 className="size-4 text-accent shrink-0" />
-                    Verified Reporting Commitment
+                    Verified Community Impact
                   </div>
                   <p className="text-[length:var(--text-small)] text-muted-foreground leading-[1.5]">
-                    We publish project details only when backed by documented partner consent and verified metrics, ensuring our community narrative remains honest and transparent.
+                    From Mandela Day volunteer outreach to ongoing sanitary pad distribution, every initiative directly supports young youth in the communities surrounding our hospital units.
                   </p>
                 </div>
               </div>
@@ -126,10 +126,10 @@ export default function CommunityPage() {
           ]}
           servicesLabel="Select CSI Initiative Focus"
           services={[
-            "High School Emergency Response Workshops",
+            "Mandela Day Community Initiatives",
+            "Sanitary Pad Drives for Underprivileged Youth",
             "Community CPR & First-Aid Training",
-            "Public Health & Cardiovascular Screening Drive",
-            "Blood Donation Support Campaign",
+            "Public Health & Health Literacy Campaigns",
           ]}
           button={{ text: "Submit Community Proposal" }}
         />
