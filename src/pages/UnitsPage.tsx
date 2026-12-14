@@ -85,7 +85,7 @@ export default function UnitsPage() {
                         />
                       </div>
                       <span className="font-mono text-[0.6rem] uppercase tracking-wider text-[#028FCF] font-bold">
-                        Clinical Lead
+                        {unit.clinicalLead.title}
                       </span>
                       <h5 className="font-bold text-xs text-[#102C3A] mt-0.5 leading-snug">
                         {unit.clinicalLead.name}
