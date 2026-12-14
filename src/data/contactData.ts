@@ -1,7 +1,7 @@
 export interface LeaderProfile {
   name: string;
   role: string;
-  title: "Clinical Lead" | "Admin Lead";
+  title: "Clinical Lead" | "Admin Lead" | "Injury on Duty Officer" | "Billing Manager" | "Collections Officer";
   unit: string;
   unitId: string;
   image: string;
@@ -50,7 +50,7 @@ export const LEADERSHIP_PROFILES: LeaderProfile[] = [
     unit: "Netcare N17 Hospital (Springs)",
     unitId: "n17",
     image:
-      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520239-yseqw91x.jpg",
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125350-qqcfveix.jpg",
     imageAlt: "Jabu Mvubu - Admin Lead at Netcare N17 Springs Hospital",
     bio: "Manages emergency department administration, patient reception workflows, and COIDA/IOD employer reporting at Netcare N17.",
   },
@@ -66,14 +66,14 @@ export const LEADERSHIP_PROFILES: LeaderProfile[] = [
     bio: "Directs resuscitation protocols, high-acuity trauma oversight, and specialist integration at Netcare Pretoria East Hospital.",
   },
   {
-    name: "Johannes Jansen Van Rensburg",
+    name: "Johannes Van Rensburg",
     role: "Admin Lead",
     title: "Admin Lead",
     unit: "Netcare Pretoria East Hospital",
     unitId: "pretoria-east",
     image:
-      "https://img.b2bpic.net/free-photo/close-up-health-worker_23-2149112572.jpg",
-    imageAlt: "Close up on health worker",
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125349-uhze1dsa.jpg",
+    imageAlt: "Johannes Van Rensburg - Admin Lead at Netcare Pretoria East Hospital",
     bio: "Coordinates casualty practice operations, hospital management liaison, and patient care logistics at Netcare Pretoria East.",
   },
   {
@@ -97,6 +97,39 @@ export const LEADERSHIP_PROFILES: LeaderProfile[] = [
       "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520238-pzuitsks.jpg",
     imageAlt: "Katlego Mothakgodi - Admin Lead at Netcare Kroon Hospital",
     bio: "Directs administrative reception, patient relations, and healthcare compliance documentation at Netcare Kroon Hospital.",
+  },
+  {
+    name: "Christa Snyman",
+    role: "Injury on Duty Officer",
+    title: "Injury on Duty Officer",
+    unit: "PMCG Practice Group",
+    unitId: "employers",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125347-jjbz3v1c.jpg",
+    imageAlt: "Christa Snyman - Injury on Duty Officer",
+    bio: "Oversees injury-on-duty (IOD) statutory claims, W.Cl.2 employer reporting, and Compensation Commissioner compliance across PMCG emergency departments.",
+  },
+  {
+    name: "Rhulani Nkosi",
+    role: "Billing Manager Pretoria East",
+    title: "Billing Manager",
+    unit: "Netcare Pretoria East Hospital",
+    unitId: "pretoria-east",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125351-774l1gz0.jpg",
+    imageAlt: "Rhulani Nkosi - Billing Manager Pretoria East",
+    bio: "Directs medical aid billing, practice tariff management, and patient account administration for Netcare Pretoria East emergency department.",
+  },
+  {
+    name: "Tswelopele Kgasi",
+    role: "Collections Officer Pretoria East",
+    title: "Collections Officer",
+    unit: "Netcare Pretoria East Hospital",
+    unitId: "pretoria-east",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125353-84373fu2.jpg",
+    imageAlt: "Tswelopele Kgasi - Collections Officer Pretoria East",
+    bio: "Handles administrative collections, healthcare claims reconciliation, and patient account queries at Netcare Pretoria East.",
   },
 ];
 

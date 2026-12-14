@@ -205,7 +205,9 @@ export default function HomePage() {
                       className={`absolute top-2 left-2 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider font-bold rounded-full ${
                         profile.title === "Clinical Lead"
                           ? "bg-[#028FCF] text-white"
-                          : "bg-[#DF007F] text-white"
+                          : profile.title === "Admin Lead"
+                          ? "bg-[#DF007F] text-white"
+                          : "bg-[#102C3A] text-white"
                       }`}
                     >
                       {profile.title}
