@@ -1,7 +1,15 @@
 export interface LeaderProfile {
   name: string;
   role: string;
-  title: "Clinical Lead" | "Admin Lead" | "Injury on Duty Officer" | "Billing Manager" | "Collections Officer";
+  title:
+    | "Clinical Manager"
+    | "Clinical Lead"
+    | "Admin Lead"
+    | "Head of Operations"
+    | "Human Resource Officer"
+    | "Injury on Duty Officer"
+    | "Billing Manager"
+    | "Collections Officer";
   unit: string;
   unitId: string;
   image: string;
@@ -32,72 +40,101 @@ export interface UnitContactInfo {
 export const GENERAL_CONTACT_EMAIL = "Cordelia@casualtygroup.co.za";
 
 export const LEADERSHIP_PROFILES: LeaderProfile[] = [
+  // 1. Clinical Managers (Clinical Leads - Placed First)
   {
     name: "Dr Collet Nyamande",
-    role: "Clinical Lead",
-    title: "Clinical Lead",
+    role: "N17 Unit Clinical Manager",
+    title: "Clinical Manager",
     unit: "Netcare N17 Hospital (Springs)",
     unitId: "n17",
     image:
-      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520233-glti6kys.jpg",
-    imageAlt: "Dr Collet Nyamande - Clinical Lead at Netcare N17 Springs Hospital",
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797246630061-wny02lx1.jpg",
+    imageAlt: "Dr Collet Nyamande - N17 Unit Clinical Manager",
     bio: "Oversees acute emergency clinical care, trauma triage standards, and physician management at Netcare N17 Hospital.",
   },
   {
+    name: "Dr Michael Boshoff",
+    role: "N17 Unit Clinical Manager",
+    title: "Clinical Manager",
+    unit: "Netcare N17 Hospital (Springs)",
+    unitId: "n17",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797246630063-kcapidvp.jpg",
+    imageAlt: "Dr Michael Boshoff - Clinical Manager",
+    bio: "Directs emergency resuscitation protocols, high-acuity trauma oversight, and specialist clinical integration.",
+  },
+  {
+    name: "Dr Sinethemba Mqadi",
+    role: "Kroon Unit Clinical Manager",
+    title: "Clinical Manager",
+    unit: "Netcare Kroon Hospital (Kroonstad)",
+    unitId: "kroonstad",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+    imageAlt: "Dr Sinethemba Mqadi - Kroon Unit Clinical Manager",
+    bio: "Leads regional emergency casualty services, clinical quality audits, and emergency care pathways at Netcare Kroon Hospital.",
+  },
+
+  // 2. Admin Leads (Placed Underneath Clinical Managers)
+  {
     name: "Jabu Mvubu",
-    role: "Admin Lead",
+    role: "N17 Admin Lead",
     title: "Admin Lead",
     unit: "Netcare N17 Hospital (Springs)",
     unitId: "n17",
     image:
       "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125350-qqcfveix.jpg",
-    imageAlt: "Jabu Mvubu - Admin Lead at Netcare N17 Springs Hospital",
+    imageAlt: "Jabu Mvubu - Admin Lead N17",
     bio: "Manages emergency department administration, patient reception workflows, and COIDA/IOD employer reporting at Netcare N17.",
   },
   {
-    name: "Dr Michael Boshoff",
-    role: "Clinical Lead",
-    title: "Clinical Lead",
-    unit: "Netcare Pretoria East Hospital",
-    unitId: "pretoria-east",
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520237-df0p5ofw.jpg",
-    imageAlt: "Dr Michael Boshoff - Clinical Lead at Netcare Pretoria East Hospital",
-    bio: "Directs resuscitation protocols, high-acuity trauma oversight, and specialist integration at Netcare Pretoria East Hospital.",
-  },
-  {
     name: "Johannes Van Rensburg",
-    role: "Admin Lead",
+    role: "Pretoria East Admin Lead",
     title: "Admin Lead",
     unit: "Netcare Pretoria East Hospital",
     unitId: "pretoria-east",
     image:
       "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797245125349-uhze1dsa.jpg",
-    imageAlt: "Johannes Van Rensburg - Admin Lead at Netcare Pretoria East Hospital",
+    imageAlt: "Johannes Van Rensburg - Admin Lead Pretoria East",
     bio: "Coordinates casualty practice operations, hospital management liaison, and patient care logistics at Netcare Pretoria East.",
   },
   {
-    name: "Dr Sinethemba Mqadi",
-    role: "Clinical Lead",
-    title: "Clinical Lead",
-    unit: "Netcare Kroon Hospital (Kroonstad)",
-    unitId: "kroonstad",
-    image:
-      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
-    imageAlt: "Dr Sinethemba Mqadi - Clinical Lead at Netcare Kroon Hospital",
-    bio: "Leads regional emergency casualty services, clinical quality audits, and emergency care pathways at Netcare Kroon Hospital.",
-  },
-  {
     name: "Katlego Mothakgodi",
-    role: "Admin Lead",
+    role: "Kroon Admin Lead",
     title: "Admin Lead",
     unit: "Netcare Kroon Hospital (Kroonstad)",
     unitId: "kroonstad",
     image:
-      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520238-pzuitsks.jpg",
-    imageAlt: "Katlego Mothakgodi - Admin Lead at Netcare Kroon Hospital",
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797246630064-vbeh32xj.jpg",
+    imageAlt: "Katlego Mothakgodi - Kroon Admin Lead",
     bio: "Directs administrative reception, patient relations, and healthcare compliance documentation at Netcare Kroon Hospital.",
   },
+
+  // 3. Management & HR
+  {
+    name: "Cordelia Sutton",
+    role: "Head of Operations",
+    title: "Head of Operations",
+    unit: "PMCG Executive Management",
+    unitId: "management",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797246630064-tpe9ou04.jpg",
+    imageAlt: "Cordelia Sutton - Head of Operations",
+    bio: "Directs group-wide casualty practice operations, strategic hospital partner relations, and operational governance across all PMCG emergency units.",
+  },
+  {
+    name: "Sihle Sixaso",
+    role: "Human Resource Officer",
+    title: "Human Resource Officer",
+    unit: "PMCG Human Resources",
+    unitId: "management",
+    image:
+      "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797246630065-1o91oc55.jpg",
+    imageAlt: "Sihle Sixaso - Human Resource Officer",
+    bio: "Oversees healthcare personnel recruitment, practitioner HPCSA compliance, staff welfare, and human resource management across all units.",
+  },
+
+  // 4. Specialist Practice & Billing Officers
   {
     name: "Christa Snyman",
     role: "Injury on Duty Officer",

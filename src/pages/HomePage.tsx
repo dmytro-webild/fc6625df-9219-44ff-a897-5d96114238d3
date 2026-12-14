@@ -202,12 +202,14 @@ export default function HomePage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <span
-                      className={`absolute top-2 left-2 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider font-bold rounded-full ${
-                        profile.title === "Clinical Lead"
+                      className={`absolute top-2 left-2 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-wider font-bold rounded-full shadow-xs ${
+                        profile.title === "Clinical Manager" || profile.title === "Clinical Lead"
                           ? "bg-[#028FCF] text-white"
                           : profile.title === "Admin Lead"
                           ? "bg-[#DF007F] text-white"
-                          : "bg-[#102C3A] text-white"
+                          : profile.title === "Head of Operations" || profile.title === "Human Resource Officer"
+                          ? "bg-[#102C3A] text-white"
+                          : "bg-[#79B947] text-white"
                       }`}
                     >
                       {profile.title}
@@ -223,9 +225,15 @@ export default function HomePage() {
                 </div>
                 <div className="pt-3 mt-4 border-t border-border flex items-center justify-between text-[0.7rem] font-mono text-muted-foreground uppercase">
                   <span>{profile.unit}</span>
-                  <a href={`/units#${profile.unitId}`} className="text-[#028FCF] hover:underline font-bold">
-                    View &rarr;
-                  </a>
+                  {profile.unitId !== "management" && profile.unitId !== "employers" ? (
+                    <a href={`/units#${profile.unitId}`} className="text-[#028FCF] hover:underline font-bold">
+                      View &rarr;
+                    </a>
+                  ) : (
+                    <a href="/about#leadership" className="text-[#028FCF] hover:underline font-bold">
+                      View &rarr;
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
