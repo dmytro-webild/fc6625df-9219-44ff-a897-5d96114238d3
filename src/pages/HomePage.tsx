@@ -498,7 +498,7 @@ export default function HomePage() {
               description:
                 "Diagnostic support, acute medical stabilization, and collaborative outpatient follow-up care across all three units.",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg?_wi=1",
               imageAlt:
                 "General Outpatient Management - Dr Sinethemba Mqadi",
               button: {
@@ -633,7 +633,7 @@ export default function HomePage() {
               name: "Dr Sinethemba Mqadi",
               role: "Clinical Lead (Netcare Kroon)",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg?_wi=2",
               imageAlt: "Dr Sinethemba Mqadi",
             },
           ]}
