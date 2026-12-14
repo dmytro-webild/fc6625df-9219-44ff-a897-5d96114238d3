@@ -11,6 +11,7 @@ import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import PmcgArcs from "@/components/models/PmcgArcs";
 import { LEADERSHIP_PROFILES } from "@/data/contactData";
+import Media from "@/components/kit/Media";
 
 export default function HomePage() {
   return (
@@ -310,18 +311,27 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Bento Card 1 - ED Management (Large) */}
             <div className="md:col-span-8 border border-border p-8 bg-card rounded-[var(--radius-card)] flex flex-col justify-between hover:border-[#028FCF] transition-all shadow-xs">
-              <div>
-                <span className="inline-block px-3 py-1 bg-[#028FCF]/10 text-[#028FCF] font-mono text-[0.65rem] uppercase tracking-wider mb-4 rounded-full">
-                  Hospital Partnership
-                </span>
-                <h3 className="text-2xl font-bold text-[#102C3A] mb-3">
-                  Emergency Department Management & Leadership
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                  Complete emergency unit management, medical director appointment, 24/7/365 doctor shift coverage, and integrated clinical governance for hospital partners.
-                </p>
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                <div className="sm:col-span-7">
+                  <span className="inline-block px-3 py-1 bg-[#028FCF]/10 text-[#028FCF] font-mono text-[0.65rem] uppercase tracking-wider mb-4 rounded-full">
+                    Hospital Partnership
+                  </span>
+                  <h3 className="text-2xl font-bold text-[#102C3A] mb-3">
+                    Emergency Department Management & Leadership
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                    Complete emergency unit management, medical director appointment, 24/7/365 doctor shift coverage, and integrated clinical governance for hospital partners.
+                  </p>
+                </div>
+                <div className="sm:col-span-5 aspect-[4/3] rounded-[var(--radius-image)] overflow-hidden bg-muted border border-border/60 shadow-xs">
+                  <Media
+                    src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320043-tobpxzi3.jpg"
+                    alt="Prime Medical Casualty Group Emergency Department Management Team"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border/80">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border/80 mt-4">
                 <div className="p-3 bg-background border border-border/60 rounded-lg">
                   <span className="font-mono text-xs text-[#028FCF] font-semibold block">24/7/365</span>
                   <span className="text-[0.7rem] text-muted-foreground">Doctor Staffing</span>
@@ -346,9 +356,16 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-[#102C3A] mb-3">
                   Injury on Duty (IOD / COIDA)
                 </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-6">
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                   Immediate 24/7 emergency care for injured employees, W.Cl.2 statutory form submissions, and return-to-work rehabilitation management.
                 </p>
+                <div className="aspect-[16/10] rounded-[var(--radius-image)] overflow-hidden bg-muted border border-border/60 mb-4">
+                  <Media
+                    src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320044-nvh3clz0.jpg"
+                    alt="Injury on Duty (IOD / COIDA) Care"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
               <a href="/employers" className="btn-link text-xs text-[#DF007F]">
                 Employer COIDA Services &rarr;
@@ -448,11 +465,19 @@ export default function HomePage() {
               title: "Emergency Department Management",
               description:
                 "Complete casualty unit staffing, medical director oversight, and operational clinical leadership for hospital partners.",
+              imageSrc:
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320043-tobpxzi3.jpg",
+              imageAlt:
+                "Prime Medical Casualty Group Emergency Department Management Team",
             },
             {
               title: "Injury on Duty (IOD / COIDA) Care",
               description:
                 "Immediate emergency treatment for injured workers and streamlined statutory documentation assistance for employers.",
+              imageSrc:
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320044-nvh3clz0.jpg",
+              imageAlt:
+                "Injury on Duty (IOD / COIDA) Care and Community Project",
             },
             {
               title: "Occupational Health Assessments",
