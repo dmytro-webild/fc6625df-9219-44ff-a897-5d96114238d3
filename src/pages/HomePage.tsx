@@ -443,7 +443,7 @@ export default function HomePage() {
             {
               title: "4. Community Contribution (Green Arc)",
               description:
-                "High school health literacy initiatives, rural clinic emergency response partnerships, and preventative corporate health programs.",
+                "Mandela Day community initiatives, Sanitary Pad Drives for young underprivileged children, and local health literacy programs.",
             },
           ]}
         />
@@ -488,11 +488,19 @@ export default function HomePage() {
               title: "CPD / CME Educational Lectures",
               description:
                 "Regular accredited lectures and clinical skills workshops led by senior emergency physicians and specialists.",
+              imageSrc:
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033454-0pji8ww7.jpg",
+              imageAlt:
+                "CPD CME Educational Lectures - PMCG Academic Series",
             },
             {
               title: "General & Outpatient Acute Medicine",
               description:
                 "Diagnostic support, acute medical stabilization, and collaborative outpatient follow-up care across all three units.",
+              imageSrc:
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg",
+              imageAlt:
+                "General Outpatient Management - Dr Sinethemba Mqadi",
               button: {
                 text: "Enquire About Services",
                 href: "#contact",
@@ -526,7 +534,7 @@ export default function HomePage() {
               <div>
                 <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-image)] mb-6 bg-gray-200">
                   <img
-                    src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796930404633-66wr7dys.jpg"
+                    src="https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797251033454-0pji8ww7.jpg"
                     alt="PMCG Physician Presenting CPD CME Lecture"
                     className="w-full h-full object-cover"
                   />
@@ -538,7 +546,7 @@ export default function HomePage() {
                   Monthly Continuing Medical Education (CME) Lectures
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-6">
-                  PMCG physicians lead interactive, evidence-based presentations covering acute resuscitation, airway management, trauma diagnostics, and medico-legal ethics.
+                  PMCG physicians lead interactive, evidence-based presentations covering point-of-care ultrasound course training, acute resuscitation, trauma diagnostics, and medico-legal ethics.
                 </p>
               </div>
               <div className="flex items-center justify-between pt-4 border-t border-border">
@@ -603,7 +611,7 @@ export default function HomePage() {
           items={[
             {
               quote:
-                "Our emergency doctor team conducts trauma triage training and resuscitation workshops to ensure rapid acute care at Netcare N17 Hospital.",
+                "Our clinical team actively leads Mandela Day community initiatives and local health education drives across our partner hospital regions.",
               name: "Dr Collet Nyamande",
               role: "Clinical Lead (Netcare N17)",
               imageSrc:
@@ -612,7 +620,7 @@ export default function HomePage() {
             },
             {
               quote:
-                "Through continuous clinical governance, cardiovascular integration, and monthly Morbidity & Mortality reviews, we build safer emergency care pathways.",
+                "Through Sanitary Pad Drives for young underprivileged children and health dignity campaigns, we empower youth in local communities.",
               name: "Dr Michael Boshoff",
               role: "Clinical Lead (Pretoria East)",
               imageSrc:
