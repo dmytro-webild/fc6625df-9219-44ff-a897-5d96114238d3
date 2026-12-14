@@ -23,7 +23,7 @@ export default function EducationPage() {
     },
     {
       title: "COIDA & Injury on Duty Medico-Legal Compliance",
-      speaker: "Jabu Mvubu, Katlego Mothakgodi & Admin Panel",
+      speaker: "Christa Snyman (IOD Officer), Jabu Mvubu, Katlego Mothakgodi & Admin Panel",
       accreditationStatus: "Verified CPD-Accredited",
       accreditation: "2 CPD Points (Ethics & Legal)",
       date: "Bi-Monthly Workshop",

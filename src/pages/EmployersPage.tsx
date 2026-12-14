@@ -98,7 +98,7 @@ export default function EmployersPage() {
                 </p>
               </div>
               <div className="border-t border-border pt-4 flex items-center justify-between text-xs font-medium text-accent">
-                <span>Lead Coordinator: Nomvula Dlamini</span>
+                <span>Injury on Duty Officer: Christa Snyman</span>
                 <ArrowUpRight className="size-4 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
