@@ -611,30 +611,33 @@ export default function HomePage() {
           items={[
             {
               quote:
-                "Our clinical team actively leads Mandela Day community initiatives and local health education drives across our partner hospital regions.",
-              name: "Dr Collet Nyamande",
-              role: "Clinical Lead (Netcare N17)",
+                "Speaking on our completed corporate social investment (CSI) project supporting Wings of Inspiration Care Centre and local community welfare.",
+              name: "Anthea Da Costa",
+              role: "Wings of Inspiration Care Centre",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520233-glti6kys.jpg",
-              imageAlt: "Dr Collet Nyamande",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797254576128-22nt6h35.jpg",
+              imageAlt:
+                "Anthea Da Costa from Wings of Inspiration speaking on PMCG CSI initiative",
             },
             {
               quote:
-                "Through Sanitary Pad Drives for young underprivileged children and health dignity campaigns, we empower youth in local communities.",
-              name: "Dr Michael Boshoff",
-              role: "Clinical Lead (Pretoria East)",
+                "Highlighting the PMCG Health One Stop CSI Programme and community healthcare outreach for local families and patient wellness.",
+              name: "Pastor SC Mathebula",
+              role: "Health One Stop CSI Programme",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520237-df0p5ofw.jpg",
-              imageAlt: "Dr Michael Boshoff",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797254576130-zem27dbp.jpg",
+              imageAlt:
+                "Pastor SC Mathebula talking about the PMCG Health One Stop CSI Programme",
             },
             {
               quote:
-                "Delivering 24/7 regional casualty care and community medical support for Netcare Kroon Hospital in the Free State.",
-              name: "Dr Sinethemba Mqadi",
-              role: "Clinical Lead (Netcare Kroon)",
+                "Discussing our sanitary pad drive dedicated to empowering young underprivileged children and restoring health dignity across local schools.",
+              name: "Ms Simende",
+              role: "Sanitary Pad Drive Initiative",
               imageSrc:
-                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1796979520234-qf2mowmd.jpg?_wi=2",
-              imageAlt: "Dr Sinethemba Mqadi",
+                "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797254576130-atfxejnq.jpg",
+              imageAlt:
+                "Ms Simende talking about the PMCG Sanitary Pad Drive",
             },
           ]}
         />
