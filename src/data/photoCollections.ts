@@ -125,6 +125,26 @@ export const PHOTO_COLLECTIONS: PhotoItem[] = [
 
   // Unit Facilities
   {
+    id: "ed-mgmt-1",
+    title: "Emergency Department Management - Prime Medical Casualty Group",
+    category: "governance",
+    categoryLabel: "ED Management",
+    src: "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320043-tobpxzi3.jpg",
+    alt: "Prime Medical Casualty Group Emergency Department Management Team",
+    caption: "Executive medical leadership and unit management team overseeing 24/7 emergency department clinical operations.",
+    location: "PMCG Partner Hospital Casualty Unit",
+  },
+  {
+    id: "iod-care-1",
+    title: "Injury on Duty (IOD / COIDA) Care & Workplace Health",
+    category: "csi",
+    categoryLabel: "IOD & Statutory Care",
+    src: "https://storage.googleapis.com/webild/users/user_3MywIX0FuDFkHMrkLV3FLjCphYb/uploaded-1797248320044-nvh3clz0.jpg",
+    alt: "Injury on Duty (IOD / COIDA) Care and Community Project",
+    caption: "Dedicated statutory IOD patient management, return-to-work coordination, and workplace health support.",
+    location: "PMCG Casualty & Occupational Care",
+  },
+  {
     id: "fac-1",
     title: "Netcare N17 Emergency Casualty Entrance & Triage Bay",
     category: "facilities",
